@@ -11,10 +11,7 @@
   <header class="site-header">
     <a class="brand" href="index.html">
       <span class="brand-icon">⚡</span>
-      <span>
-        <strong>Circuitos Elétricos</strong>
-        <small>Área do Professor</small>
-      </span>
+      <span><strong>Circuitos Elétricos</strong><small>Professor</small></span>
     </a>
     <nav id="mainNav">
       <a href="index.html">Voltar ao Site</a>
@@ -24,14 +21,12 @@
 
   <main class="lab-container">
     <section class="activity-form-panel">
-      <span class="eyebrow">ACOMPANHAMENTO DE TURMAS</span>
-      <h2>Respostas Enviadas pelos Estudantes</h2>
-      <p>Entre com a sua conta Google ativada no Firebase Authentication para carregar as respostas salvas no Firestore ou exportá-las em CSV.</p>
+      <span class="eyebrow">RESPOSTAS DOS ALUNOS</span>
+      <h2>Painel de Acompanhamento</h2>
+      <p>Entre com sua conta Google para ver os envios do roteiro e dos questionários por tópico.</p>
 
-      <div id="authBox" class="auth-box">
-        <div class="form-actions">
-          <button type="button" id="googleLoginBtn" class="button button-primary">Entrar com o Google</button>
-        </div>
+      <div id="authBox">
+        <button type="button" id="googleLoginBtn" class="button button-primary">Entrar com o Google</button>
         <div id="authStatus" class="form-feedback"></div>
       </div>
 
@@ -39,13 +34,14 @@
         <div class="dashboard-toolbar">
           <select id="filterClass">
             <option value="TODAS">Todas as turmas</option>
+            <option value="1º Ano">1º Ano</option>
+            <option value="2º Ano">2º Ano</option>
             <option value="3º Ano A">3º Ano A</option>
             <option value="3º Ano B">3º Ano B</option>
             <option value="3º Ano C">3º Ano C</option>
-            <option value="Outra turma">Outra turma</option>
           </select>
-          <button type="button" id="refreshBtn" class="button button-light">↻ Atualizar lista</button>
-          <button type="button" id="exportCsvBtn" class="button button-primary">⬇ Baixar CSV (Excel)</button>
+          <button type="button" id="refreshBtn" class="button button-light">↻ Atualizar</button>
+          <button type="button" id="exportCsvBtn" class="button button-primary">⬇ Baixar CSV</button>
           <button type="button" id="logoutBtn" class="button button-light">Sair</button>
         </div>
 

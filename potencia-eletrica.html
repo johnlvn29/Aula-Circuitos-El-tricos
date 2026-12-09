@@ -3,185 +3,164 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Aula sobre Potência Elétrica: conceitos, exemplos no cotidiano, questão resolvida e questionário.">
   <title>Potência Elétrica | Circuitos Elétricos</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/laboratorio.css">
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="index.html#inicio">
+    <a class="brand" href="index.html">
       <span class="brand-icon">⚡</span>
-      <span>
-        <strong>Circuitos Elétricos</strong>
-        <small>AULA 03 • POTÊNCIA</small>
-      </span>
+      <span><strong>Circuitos Elétricos</strong><small>TÓPICO 03</small></span>
     </a>
     <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
     <nav id="mainNav">
-      <a href="index.html#inicio">Início</a>
-      <a href="index.html#trilha">6 Temas</a>
-      <a href="index.html#laboratorio">Laboratório</a>
+      <a href="index.html">Início</a>
+      <a href="index.html#potencia">Tópico</a>
+      <a href="#dia-a-dia">Dia a dia</a>
       <a href="#questionario">Questionário</a>
-      <a class="nav-cta" href="index.html#atividade">Roteiro Avaliativo →</a>
     </nav>
   </header>
 
   <main>
-    <section class="hero lesson-hero">
-      <div class="hero-copy">
-        <a class="back-link" href="index.html#potencia">← Voltar para Potência Elétrica na trilha</a>
-        <span class="eyebrow">ELETRODINÂMICA • AULA 03 • POTÊNCIA</span>
-        <h1>Potência <span>Elétrica</span></h1>
-        <p>Veja como calcular a taxa de transformação da energia elétrica em luz, calor ou movimento e como isso aparece no consumo doméstico.</p>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="atom">⚡</div>
-        <span class="float-card card-a">P = U · i</span>
-        <span class="float-card card-b">Unidade: Watt (W)</span>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <a class="back-link" href="index.html#potencia">← Voltar para Potência Elétrica</a>
+          <span class="eyebrow">TÓPICO 03</span>
+          <h1>Potência Elétrica</h1>
+          <p>Taxa de transformação da energia elétrica em outras formas de energia.</p>
+        </div>
       </div>
     </section>
 
     <div class="unit-layout">
       <aside class="unit-sidebar">
-        <span class="sidebar-label">NESTA AULA</span>
-        <a class="active" href="#explicacao">1. Conceitos fundamentais</a>
+        <span class="sidebar-label">NESTE TÓPICO</span>
+        <a class="active" href="#conceito">1. Conceito e fórmula</a>
         <a href="#resolvida">2. Questão resolvida</a>
-        <a href="#cotidiano">3. Utilização no dia a dia</a>
-        <a href="#questionario">4. Questionário rápido</a>
+        <a href="#dia-a-dia">3. Utilização no dia a dia</a>
+        <a href="#questionario">4. Questionário</a>
       </aside>
 
       <div class="unit-content">
-        <section class="lesson-section" id="explicacao">
+        <section class="lesson-section" id="conceito">
           <div class="lesson-heading">
             <span class="lesson-number">01</span>
             <div>
-              <span class="eyebrow">CONCEITO E FÓRMULA</span>
-              <h2>Conceitos fundamentais: Potência Elétrica</h2>
+              <span class="eyebrow">FUNDAMENTOS</span>
+              <h2>Potência Elétrica</h2>
             </div>
           </div>
-          
-          <p>A potência elétrica (<strong>P</strong>) indica quanta energia elétrica é convertida em outra forma de energia a cada segundo. Quanto maior a potência de um aparelho, mais rápida é essa transformação.</p>
-          <p>Combinando com a 1ª Lei de Ohm (U = R · i), podemos calcular a potência por três expressões equivalentes: <strong>P = U · i</strong>, <strong>P = R · i²</strong> e <strong>P = U² / R</strong>.</p>
-        
+          <p>A potência elétrica indica quanta energia elétrica é transformada em luz, calor ou movimento por unidade de tempo.</p>
+          <p>Pode ser calculada por P = U · i, e também por P = R · i² ou P = U² / R.</p>
           <div class="formula-panel">
-            <span>EXPRESSÃO FUNDAMENTAL</span>
+            <span>FÓRMULA</span>
             <strong>P = U · i  |  P = R · i²  |  P = U² / R</strong>
             <small>P = potência (W) • U = tensão (V) • i = corrente (A) • R = resistência (Ω)</small>
           </div>
         </section>
 
-        
-
         <section class="lesson-section" id="resolvida">
           <div class="lesson-heading">
             <span class="lesson-number">02</span>
             <div>
-              <span class="eyebrow">PASSO A PASSO</span>
+              <span class="eyebrow">EXEMPLO PRÁTICO</span>
               <h2>Questão Resolvida</h2>
             </div>
           </div>
-          <p>Um aparelho elétrico funciona sob tensão de 12 V e é atravessado por uma corrente de 2 A. Determine a potência elétrica dissipada pelo aparelho.</p>
+          <p>Um aparelho ligado a 10 V é percorrido por 3 A. Qual é a potência elétrica?</p>
           <div class="solution-card">
-            <strong>Dados do enunciado:</strong>
-            <p>U = 12 V  |  i = 2 A</p>
+            <strong>Dados:</strong>
+            <p>U = 10 V  |  i = 3 A</p>
             <strong>Resolução:</strong>
-            <div class="solution-math">P = U · i<br>P = 12 · 2<br><b>P = 24 W</b></div>
-            <p class="solution-result">A potência elétrica do aparelho é de <strong>24 W</strong>.</p>
+            <div class="solution-math">P = U · i<br>P = 10 · 3<br><b>P = 30 W</b></div>
+            <p class="solution-result">A potência elétrica é de <strong>30 W</strong>.</p>
           </div>
         </section>
 
-        <section class="lesson-section" id="cotidiano">
+        <section class="lesson-section" id="dia-a-dia">
           <div class="lesson-heading">
             <span class="lesson-number">03</span>
             <div>
-              <span class="eyebrow">APLICAÇÃO REAL</span>
-              <h2>Utilização no dia a dia</h2>
+              <span class="eyebrow">APLICAÇÃO COTIDIANA</span>
+              <h2>Utilização no Dia a Dia</h2>
             </div>
           </div>
-          <p>Chuveiros elétricos têm potência elevada (ex.: 4.500 W ou 5.500 W) porque aquecem água rapidamente, enquanto lâmpadas de LED têm potência bem menor para gerar iluminação eficiente.</p>
+          <p>Aparelhos de aquecimento (como chuveiros e ferros elétricos) têm maior potência para aquecer rápido, enquanto lâmpadas de LED consomem bem menos para iluminar.</p>
           <div class="lesson-image-grid">
             <figure>
-              <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80" alt="Iluminação interna com lâmpadas em ambiente residencial">
-              <figcaption>Iluminação e aparelhos elétricos no cotidiano</figcaption>
+              <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80" alt="Iluminação residencial">
+              <figcaption>Iluminação e consumo elétrico</figcaption>
             </figure>
             <figure>
-              <img src="https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&w=900&q=80" alt="Cabos e instalações elétricas de energia">
-              <figcaption>Instalações e distribuição de energia</figcaption>
+              <img src="https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&w=900&q=80" alt="Cabos de rede elétrica">
+              <figcaption>Rede e distribuição de energia</figcaption>
             </figure>
-          </div>
-          <div class="example-note">
-            <strong>Conexão com o Laboratório:</strong> Ao calcular P = U · i para os LEDs do semáforo, você vê o quanto cada LED dissipa de potência em condições normais de operação.
           </div>
         </section>
 
         <section class="quiz-panel" id="questionario">
-          <span class="eyebrow">AUTOAVALIAÇÃO</span>
-          <h2>Questionário Rápido</h2>
-          <p>Identifique-se antes de responder. Seu resultado será enviado ao professor e ficará associado ao seu nome e à sua turma.</p>
-          <form id="quizSubmissionForm" class="student-form">
+          <span class="eyebrow">ATIVIDADE DO TÓPICO</span>
+          <h2>Questionário</h2>
+          <p>Informe seu nome para que o professor saiba quem respondeu.</p>
+
+          <form id="topicQuizForm" data-topic="Potência Elétrica">
             <div class="student-id-grid">
               <div class="form-group">
-                <label for="quizStudentName">Nome completo *</label>
-                <input type="text" id="quizStudentName" name="nome" placeholder="Digite seu nome completo" required minlength="3">
+                <label for="quizStudentName">Nome do aluno(a) *</label>
+                <input type="text" id="quizStudentName" name="quizStudentName" placeholder="Digite seu nome completo" required minlength="3">
               </div>
               <div class="form-group">
-                <label for="quizStudentClass">Turma *</label>
-                <select id="quizStudentClass" name="turma" required>
-                  <option value="">Selecione sua turma...</option>
+                <label for="quizStudentClass">Turma</label>
+                <select id="quizStudentClass" name="quizStudentClass">
+                  <option value="">Selecione...</option>
+                  <option value="1º Ano">1º Ano</option>
+                  <option value="2º Ano">2º Ano</option>
                   <option value="3º Ano A">3º Ano A</option>
                   <option value="3º Ano B">3º Ano B</option>
                   <option value="3º Ano C">3º Ano C</option>
-                  <option value="Outra turma">Outra turma</option>
                 </select>
               </div>
             </div>
 
-          <div id="quizQuestions">
-            <fieldset class="quiz-question" data-answer="0" data-explanation="A potência elétrica é medida em Watts (W), onde 1 W = 1 J/s.">
-              <legend>1. Qual é a unidade de potência elétrica no Sistema Internacional?</legend>
+            <fieldset class="quiz-question" data-answer="0" data-explanation="A potência elétrica é medida em Watts (W).">
+              <legend>1. Qual é a unidade de potência elétrica?</legend>
               <label><input type="radio" name="q1" value="0"> Watt (W).</label>
               <label><input type="radio" name="q1" value="1"> Coulomb (C).</label>
-              <label><input type="radio" name="q1" value="2"> Volt (V).</label>
+              <label><input type="radio" name="q1" value="2"> Ohm (Ω).</label>
               <p class="feedback" aria-live="polite"></p>
             </fieldset>
 
-            <fieldset class="quiz-question" data-answer="1" data-explanation="P = 10 · (2²) = 10 · 4 = 40 W.">
-              <legend>2. Se um resistor de 10 Ω é percorrido por corrente de 2 A, qual é a potência dissipada (P = R · i²)?</legend>
-              <label><input type="radio" name="q2" value="0"> 20 W.</label>
-              <label><input type="radio" name="q2" value="1"> 40 W.</label>
-              <label><input type="radio" name="q2" value="2"> 5 W.</label>
+            <fieldset class="quiz-question" data-answer="1" data-explanation="P = 5 · 2 = 10 W.">
+              <legend>2. Qual a potência para U = 5 V e i = 2 A?</legend>
+              <label><input type="radio" name="q2" value="0"> 2,5 W.</label>
+              <label><input type="radio" name="q2" value="1"> 10 W.</label>
+              <label><input type="radio" name="q2" value="2"> 7 W.</label>
               <p class="feedback" aria-live="polite"></p>
             </fieldset>
-          </div>
 
-          <div class="quiz-actions">
-            <button type="button" id="checkAnswers" class="button button-primary">Conferir respostas</button>
-            <button type="button" id="resetQuiz" class="button button-light" hidden>Refazer questionário</button>
-          </div>
-          <button type="submit" id="sendQuizResult" class="button button-primary" hidden>Enviar resultado ao professor ✓</button>
-          <p id="quizSaveFeedback" class="form-feedback" role="status" aria-live="polite"></p>
-          <p id="quizResult" class="quiz-result" aria-live="polite"></p>
+            <div class="quiz-actions">
+              <button type="submit" id="checkAnswers" class="button button-primary">Conferir e enviar</button>
+              <button type="button" id="resetQuiz" class="button button-light" hidden>Refazer</button>
+            </div>
+            <p id="quizResult" class="quiz-result" aria-live="polite"></p>
+            <div id="quizSaveFeedback" class="form-feedback" role="status" aria-live="polite"></div>
           </form>
         </section>
 
-        <a class="back-to-unit" href="index.html#potencia">← Voltar para a trilha principal de Circuitos Elétricos</a>
+        <a class="back-to-unit" href="index.html#potencia">← Voltar para a página principal</a>
       </div>
     </div>
   </main>
 
   <footer>
-    <a class="brand footer-brand" href="index.html#inicio">
+    <a class="brand" href="index.html">
       <span class="brand-icon">⚡</span>
-      <span>
-        <strong>Circuitos Elétricos</strong>
-        <small>Potência Elétrica</small>
-      </span>
+      <span><strong>Circuitos Elétricos</strong><small>Potência Elétrica</small></span>
     </a>
-    <span>© <span id="year"></span> • Portal de Circuitos Elétricos</span>
-    <a href="#explicacao">Voltar ao topo ↑</a>
+    <span>© <span id="year"></span> • Circuitos Elétricos</span>
+    <a href="#conceito">Voltar ao topo ↑</a>
   </footer>
 
   <script src="js/app.js"></script>

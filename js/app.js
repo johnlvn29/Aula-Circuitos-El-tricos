@@ -93,8 +93,6 @@ if (checkButton && quizQuestions.length) {
     }
     checkButton.hidden = true;
     if (resetButton) resetButton.hidden = false;
-    const sendQuizButton = document.getElementById('sendQuizResult');
-    if (sendQuizButton) sendQuizButton.hidden = false;
   });
 
   resetButton?.addEventListener('click', () => {
@@ -109,7 +107,5 @@ if (checkButton && quizQuestions.length) {
     if (quizResult) quizResult.textContent = '';
     checkButton.hidden = false;
     resetButton.hidden = true;
-    const sendQuizButton = document.getElementById('sendQuizResult');
-    if (sendQuizButton) sendQuizButton.hidden = true;
   });
 }

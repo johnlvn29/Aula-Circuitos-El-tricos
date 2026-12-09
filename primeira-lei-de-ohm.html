@@ -3,185 +3,164 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Aula sobre 1ª Lei de Ohm: resistência elétrica, exemplo no cotidiano, questão resolvida e questionário.">
   <title>1ª Lei de Ohm | Circuitos Elétricos</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/laboratorio.css">
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="index.html#inicio">
+    <a class="brand" href="index.html">
       <span class="brand-icon">⚡</span>
-      <span>
-        <strong>Circuitos Elétricos</strong>
-        <small>AULA 04 • 1ª LEI DE OHM</small>
-      </span>
+      <span><strong>Circuitos Elétricos</strong><small>TÓPICO 04</small></span>
     </a>
     <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
     <nav id="mainNav">
-      <a href="index.html#inicio">Início</a>
-      <a href="index.html#trilha">6 Temas</a>
-      <a href="index.html#laboratorio">Laboratório</a>
+      <a href="index.html">Início</a>
+      <a href="index.html#ohm1">Tópico</a>
+      <a href="#dia-a-dia">Dia a dia</a>
       <a href="#questionario">Questionário</a>
-      <a class="nav-cta" href="index.html#atividade">Roteiro Avaliativo →</a>
     </nav>
   </header>
 
   <main>
-    <section class="hero lesson-hero">
-      <div class="hero-copy">
-        <a class="back-link" href="index.html#ohm1">← Voltar para 1ª Lei de Ohm na trilha</a>
-        <span class="eyebrow">ELETRODINÂMICA • AULA 04 • 1ª LEI DE OHM</span>
-        <h1>1ª Lei <span>de Ohm</span></h1>
-        <p>Entenda a relação linear entre tensão e corrente nos resistores ôhmicos e como escolher resistores para proteger componentes.</p>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="atom">⚡</div>
-        <span class="float-card card-a">U = R · i</span>
-        <span class="float-card card-b">Resistência: Ohm (Ω)</span>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <a class="back-link" href="index.html#ohm1">← Voltar para 1ª Lei de Ohm</a>
+          <span class="eyebrow">TÓPICO 04</span>
+          <h1>1ª Lei de Ohm</h1>
+          <p>Relação entre tensão, resistência elétrica e corrente em condutores ôhmicos.</p>
+        </div>
       </div>
     </section>
 
     <div class="unit-layout">
       <aside class="unit-sidebar">
-        <span class="sidebar-label">NESTA AULA</span>
-        <a class="active" href="#explicacao">1. Conceitos fundamentais</a>
+        <span class="sidebar-label">NESTE TÓPICO</span>
+        <a class="active" href="#conceito">1. Conceito e fórmula</a>
         <a href="#resolvida">2. Questão resolvida</a>
-        <a href="#cotidiano">3. Utilização no dia a dia</a>
-        <a href="#questionario">4. Questionário rápido</a>
+        <a href="#dia-a-dia">3. Utilização no dia a dia</a>
+        <a href="#questionario">4. Questionário</a>
       </aside>
 
       <div class="unit-content">
-        <section class="lesson-section" id="explicacao">
+        <section class="lesson-section" id="conceito">
           <div class="lesson-heading">
             <span class="lesson-number">01</span>
             <div>
-              <span class="eyebrow">CONCEITO E FÓRMULA</span>
-              <h2>Conceitos fundamentais: 1ª Lei de Ohm</h2>
+              <span class="eyebrow">FUNDAMENTOS</span>
+              <h2>1ª Lei de Ohm</h2>
             </div>
           </div>
-          
-          <p>A 1ª Lei de Ohm afirma que, para um resistor ôhmico mantido a temperatura constante, a tensão elétrica (<strong>U</strong>) aplicada entre seus terminais é diretamente proporcional à corrente elétrica (<strong>i</strong>) que o atravessa.</p>
-          <p>A constante de proporcionalidade é a <strong>resistência elétrica (R)</strong>, medida em Ohms (Ω), que expressa a oposição à passagem da corrente elétrica.</p>
-        
+          <p>Em um condutor ôhmico a temperatura constante, a tensão aplicada é diretamente proporcional à corrente elétrica.</p>
+          <p>A resistência elétrica (R), medida em Ohms (Ω), indica o quanto o componente dificulta a passagem da corrente.</p>
           <div class="formula-panel">
-            <span>EXPRESSÃO FUNDAMENTAL</span>
+            <span>FÓRMULA</span>
             <strong>U = R · i</strong>
-            <small>U = tensão (V) • R = resistência elétrica (Ω) • i = corrente elétrica (A)</small>
+            <small>U = tensão (V) • R = resistência (Ω) • i = corrente (A)</small>
           </div>
         </section>
-
-        
 
         <section class="lesson-section" id="resolvida">
           <div class="lesson-heading">
             <span class="lesson-number">02</span>
             <div>
-              <span class="eyebrow">PASSO A PASSO</span>
+              <span class="eyebrow">EXEMPLO PRÁTICO</span>
               <h2>Questão Resolvida</h2>
             </div>
           </div>
-          <p>Um resistor ôhmico apresenta resistência de 60 Ω quando ligado a uma tensão de 12 V. Qual é a corrente elétrica que o atravessa?</p>
+          <p>Um resistor de 40 Ω é submetido a 8 V. Calcule a corrente elétrica.</p>
           <div class="solution-card">
-            <strong>Dados do enunciado:</strong>
-            <p>R = 60 Ω  |  U = 12 V</p>
+            <strong>Dados:</strong>
+            <p>R = 40 Ω  |  U = 8 V</p>
             <strong>Resolução:</strong>
-            <div class="solution-math">U = R · i  ⇒  12 = 60 · i<br>i = 12 / 60<br><b>i = 0,2 A</b></div>
-            <p class="solution-result">A corrente elétrica que atravessa o resistor é de <strong>0,2 A</strong>.</p>
+            <div class="solution-math">U = R · i  ⇒  8 = 40 · i<br>i = 8 / 40<br><b>i = 0,2 A</b></div>
+            <p class="solution-result">A corrente elétrica é de <strong>0,2 A</strong>.</p>
           </div>
         </section>
 
-        <section class="lesson-section" id="cotidiano">
+        <section class="lesson-section" id="dia-a-dia">
           <div class="lesson-heading">
             <span class="lesson-number">03</span>
             <div>
-              <span class="eyebrow">APLICAÇÃO REAL</span>
-              <h2>Utilização no dia a dia</h2>
+              <span class="eyebrow">APLICAÇÃO COTIDIANA</span>
+              <h2>Utilização no Dia a Dia</h2>
             </div>
           </div>
-          <p>Em circuitos com LEDs (como painéis indicadores, brinquedos e semáforos), resistores são colocados em série para limitar a corrente a valores seguros, evitando que o LED queime.</p>
+          <p>Em circuitos com LEDs e no semáforo do Tinkercad, os resistores limitam a corrente para que os LEDs funcionem sem queimar.</p>
           <div class="lesson-image-grid">
             <figure>
-              <img src="https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=900&q=80" alt="Componentes eletrônicos variados em montagem">
-              <figcaption>Resistores e componentes de controle em circuitos</figcaption>
+              <img src="https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=900&q=80" alt="Componentes eletrônicos">
+              <figcaption>Resistores e componentes eletrônicos</figcaption>
             </figure>
             <figure>
-              <img src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=900&q=80" alt="Protoboard e jumpers usados em testes de circuitos">
-              <figcaption>Montagem de circuitos em bancada didática</figcaption>
+              <img src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=900&q=80" alt="Protoboard em montagem experimental">
+              <figcaption>Testes de resistência e corrente</figcaption>
             </figure>
-          </div>
-          <div class="example-note">
-            <strong>Conexão com o Laboratório:</strong> No simulador PhET Lei de Ohm e no semáforo do Tinkercad, você pode observar como alterar R modifica diretamente a corrente i para uma mesma tensão.
           </div>
         </section>
 
         <section class="quiz-panel" id="questionario">
-          <span class="eyebrow">AUTOAVALIAÇÃO</span>
-          <h2>Questionário Rápido</h2>
-          <p>Identifique-se antes de responder. Seu resultado será enviado ao professor e ficará associado ao seu nome e à sua turma.</p>
-          <form id="quizSubmissionForm" class="student-form">
+          <span class="eyebrow">ATIVIDADE DO TÓPICO</span>
+          <h2>Questionário</h2>
+          <p>Informe seu nome para que o professor saiba quem respondeu.</p>
+
+          <form id="topicQuizForm" data-topic="1ª Lei de Ohm">
             <div class="student-id-grid">
               <div class="form-group">
-                <label for="quizStudentName">Nome completo *</label>
-                <input type="text" id="quizStudentName" name="nome" placeholder="Digite seu nome completo" required minlength="3">
+                <label for="quizStudentName">Nome do aluno(a) *</label>
+                <input type="text" id="quizStudentName" name="quizStudentName" placeholder="Digite seu nome completo" required minlength="3">
               </div>
               <div class="form-group">
-                <label for="quizStudentClass">Turma *</label>
-                <select id="quizStudentClass" name="turma" required>
-                  <option value="">Selecione sua turma...</option>
+                <label for="quizStudentClass">Turma</label>
+                <select id="quizStudentClass" name="quizStudentClass">
+                  <option value="">Selecione...</option>
+                  <option value="1º Ano">1º Ano</option>
+                  <option value="2º Ano">2º Ano</option>
                   <option value="3º Ano A">3º Ano A</option>
                   <option value="3º Ano B">3º Ano B</option>
                   <option value="3º Ano C">3º Ano C</option>
-                  <option value="Outra turma">Outra turma</option>
                 </select>
               </div>
             </div>
 
-          <div id="quizQuestions">
-            <fieldset class="quiz-question" data-answer="0" data-explanation="Pela 1ª Lei de Ohm (i = U / R), com R constante, i e U são diretamente proporcionais.">
-              <legend>1. Mantendo a resistência R constante, o que ocorre com a corrente i se dobrarmos a tensão U em um resistor ôhmico?</legend>
-              <label><input type="radio" name="q1" value="0"> A corrente também dobra.</label>
-              <label><input type="radio" name="q1" value="1"> A corrente cai pela metade.</label>
-              <label><input type="radio" name="q1" value="2"> A corrente vai a zero.</label>
+            <fieldset class="quiz-question" data-answer="0" data-explanation="Para R constante, i e U são diretamente proporcionais.">
+              <legend>1. Com R constante, se a tensão dobra, o que acontece com a corrente?</legend>
+              <label><input type="radio" name="q1" value="0"> Dobra.</label>
+              <label><input type="radio" name="q1" value="1"> Cai pela metade.</label>
+              <label><input type="radio" name="q1" value="2"> Fica zero.</label>
               <p class="feedback" aria-live="polite"></p>
             </fieldset>
 
-            <fieldset class="quiz-question" data-answer="1" data-explanation="R = U / i = 9 / 3 = 3 Ω.">
-              <legend>2. Qual é a resistência de um resistor que recebe 9 V e é percorrido por 3 A?</legend>
-              <label><input type="radio" name="q2" value="0"> 27 Ω.</label>
+            <fieldset class="quiz-question" data-answer="1" data-explanation="R = 12 / 4 = 3 Ω.">
+              <legend>2. Qual é a resistência quando U = 12 V e i = 4 A?</legend>
+              <label><input type="radio" name="q2" value="0"> 48 Ω.</label>
               <label><input type="radio" name="q2" value="1"> 3 Ω.</label>
               <label><input type="radio" name="q2" value="2"> 0,33 Ω.</label>
               <p class="feedback" aria-live="polite"></p>
             </fieldset>
-          </div>
 
-          <div class="quiz-actions">
-            <button type="button" id="checkAnswers" class="button button-primary">Conferir respostas</button>
-            <button type="button" id="resetQuiz" class="button button-light" hidden>Refazer questionário</button>
-          </div>
-          <button type="submit" id="sendQuizResult" class="button button-primary" hidden>Enviar resultado ao professor ✓</button>
-          <p id="quizSaveFeedback" class="form-feedback" role="status" aria-live="polite"></p>
-          <p id="quizResult" class="quiz-result" aria-live="polite"></p>
+            <div class="quiz-actions">
+              <button type="submit" id="checkAnswers" class="button button-primary">Conferir e enviar</button>
+              <button type="button" id="resetQuiz" class="button button-light" hidden>Refazer</button>
+            </div>
+            <p id="quizResult" class="quiz-result" aria-live="polite"></p>
+            <div id="quizSaveFeedback" class="form-feedback" role="status" aria-live="polite"></div>
           </form>
         </section>
 
-        <a class="back-to-unit" href="index.html#ohm1">← Voltar para a trilha principal de Circuitos Elétricos</a>
+        <a class="back-to-unit" href="index.html#ohm1">← Voltar para a página principal</a>
       </div>
     </div>
   </main>
 
   <footer>
-    <a class="brand footer-brand" href="index.html#inicio">
+    <a class="brand" href="index.html">
       <span class="brand-icon">⚡</span>
-      <span>
-        <strong>Circuitos Elétricos</strong>
-        <small>1ª Lei de Ohm</small>
-      </span>
+      <span><strong>Circuitos Elétricos</strong><small>1ª Lei de Ohm</small></span>
     </a>
-    <span>© <span id="year"></span> • Portal de Circuitos Elétricos</span>
-    <a href="#explicacao">Voltar ao topo ↑</a>
+    <span>© <span id="year"></span> • Circuitos Elétricos</span>
+    <a href="#conceito">Voltar ao topo ↑</a>
   </footer>
 
   <script src="js/app.js"></script>

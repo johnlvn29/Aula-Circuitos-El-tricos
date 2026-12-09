@@ -3,48 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Laboratório Virtual de Circuitos Elétricos com Tinkercad (Semáforo) e simulações PhET.">
-  <title>Laboratório Virtual | Circuitos Elétricos</title>
+  <title>Laboratório | Circuitos Elétricos</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/laboratorio.css">
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="index.html#inicio">
+    <a class="brand" href="index.html">
       <span class="brand-icon">⚡</span>
-      <span>
-        <strong>Circuitos Elétricos</strong>
-        <small>Laboratório Virtual</small>
-      </span>
+      <span><strong>Circuitos Elétricos</strong><small>Laboratório</small></span>
     </a>
     <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
     <nav id="mainNav">
-      <a href="index.html#inicio">Início</a>
-      <a href="index.html#trilha">Conteúdos</a>
-      <a href="#tinkercad">Semáforo (Tinkercad)</a>
-      <a href="#phet">Simulações PhET</a>
-      <a class="nav-cta" href="index.html#atividade">Responder Roteiro →</a>
+      <a href="index.html">Início</a>
+      <a href="index.html#trilha">Temas</a>
+      <a href="#tinkercad">Semáforo</a>
+      <a href="#phet">PhET</a>
+      <a class="nav-cta" href="index.html#atividade">Roteiro →</a>
     </nav>
   </header>
 
   <main>
-    <section class="hero lab-page-hero">
-      <div class="hero-copy">
-        <a class="back-link" href="index.html#trilha">← Voltar para a trilha teórica</a>
-        <span class="eyebrow">EXPERIMENTAÇÃO PRÁTICA</span>
-        <h1>Laboratório de <span>Circuitos Elétricos</span></h1>
-        <p>Explore o projeto do semáforo no Tinkercad e realize medições de tensão, corrente e resistência nos simuladores interativos do PhET.</p>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <a class="back-link" href="index.html#laboratorio">← Voltar ao início</a>
+          <span class="eyebrow">LABORATÓRIO PRÁTICO</span>
+          <h1>Semáforo (Tinkercad) &amp; <span>PhET</span></h1>
+          <p>Experimente o circuito de semáforo e os simuladores de circuitos elétricos.</p>
+        </div>
       </div>
     </section>
 
     <div class="lab-container">
       <section class="experiment-panel" id="tinkercad">
-        <span class="eyebrow">EXPERIMENTO 01 • TINKERCAD</span>
-        <h2>Circuito de Semáforo</h2>
-        <p>Observe a sequência de acionamento dos LEDs e a função de cada componente no circuito.</p>
-
+        <span class="eyebrow">TINKERCAD</span>
+        <h2>Semáforo — Resistores em Paralelo</h2>
         <article class="phet-card tinkercad-highlight">
-          <!-- SUBSTITUA O LINK ABAIXO PELO LINK DE INCORPORAÇÃO DO SEU PROJETO NO TINKERCAD -->
           <div class="phet-frame-wrap">
             <iframe
               src="https://www.tinkercad.com/embed/1GFQ2phVj2H?editbtn=1&sharecode=BJd1lwJH2qrjx6Sn6xDktmO2O4WlautflFUGSNzqBHk"
@@ -55,23 +50,21 @@
           </div>
           <div class="lab-links-bar">
             <a class="button button-primary" href="https://www.tinkercad.com/things/1GFQ2phVj2H-projeto-semaforo-resistores-em-paralelo?sharecode=BJd1lwJH2qrjx6Sn6xDktmO2O4WlautflFUGSNzqBHk" target="_blank" rel="noopener noreferrer">Abrir no Tinkercad ↗</a>
-            <a class="button button-light" href="index.html#atividade">Ir para o questionário avaliativo →</a>
+            <a class="button button-light" href="index.html#atividade">Responder roteiro →</a>
           </div>
         </article>
       </section>
 
       <section class="experiment-panel" id="phet">
-        <span class="eyebrow">EXPERIMENTO 02 • PHET COLORADO</span>
-        <h2>Simulações Interativas de Circuitos</h2>
-        <p>Utilize os instrumentos virtuais (voltímetro e amperímetro) para comprovar as Leis de Ohm e o comportamento de geradores.</p>
-
+        <span class="eyebrow">PHET COLORADO</span>
+        <h2>Simulações de Circuitos</h2>
         <div class="phet-simulations">
           <article class="phet-card">
             <div class="phet-card-heading">
               <span class="experiment-icon">🔋</span>
               <div>
                 <h3>Kit de Construção de Circuito: DC</h3>
-                <p>Monte circuitos completos, teste lâmpadas, resistores, chaves e pilhas.</p>
+                <p>Monte circuitos e meça tensão e corrente.</p>
               </div>
             </div>
             <div class="phet-frame-wrap">
@@ -88,8 +81,8 @@
             <div class="phet-card-heading">
               <span class="experiment-icon">📏</span>
               <div>
-                <h3>Resistência em um Fio (2ª Lei de Ohm)</h3>
-                <p>Altere resistividade (ρ), comprimento (L) e área (A) e veja o efeito na resistência.</p>
+                <h3>Resistência em um Fio</h3>
+                <p>Teste resistividade, comprimento e área do condutor.</p>
               </div>
             </div>
             <div class="phet-frame-wrap">
@@ -107,14 +100,11 @@
   </main>
 
   <footer>
-    <a class="brand footer-brand" href="index.html#inicio">
+    <a class="brand" href="index.html">
       <span class="brand-icon">⚡</span>
-      <span>
-        <strong>Circuitos Elétricos</strong>
-        <small>Laboratório Virtual</small>
-      </span>
+      <span><strong>Circuitos Elétricos</strong><small>Laboratório</small></span>
     </a>
-    <span>© <span id="year"></span> • Física Interativa</span>
+    <span>© <span id="year"></span> • Circuitos Elétricos</span>
     <a href="#tinkercad">Voltar ao topo ↑</a>
   </footer>
 
