@@ -178,27 +178,14 @@
     function placeInstrument(id) {
       const slot = missions[mode].slots.find(item => item.id === id);
       if (!slot) return;
-      Object.keys(placements).forEach(key => { if (placements[key] === selected) delete placements[key]; });
-
-      if (selected === 'A') {
-        if (slot.type !== 'series') {
-          updateReadings();
-          renderCircuit();
-          setFeedback(slot.errA, 'warn');
-          return;
-        }
-        placements[id] = 'A';
-        setFeedback(slot.okA, 'ok');
-      } else {
-        if (slot.type !== 'parallel') {
-          updateReadings();
-          renderCircuit();
-          setFeedback(slot.errV, 'warn');
-          return;
-        }
-        placements[id] = 'V';
-        setFeedback(slot.okV, 'ok');
+      const validConnection = selected === 'A' ? slot.type === 'series' : slot.type === 'parallel';
+      if (!validConnection) {
+        setFeedback(selected === 'A' ? slot.errA : slot.errV, 'warn');
+        return;
       }
+      Object.keys(placements).forEach(key => { if (placements[key] === selected) delete placements[key]; });
+      placements[id] = selected;
+      setFeedback(selected === 'A' ? slot.okA : slot.okV, 'ok');
 
       updateReadings();
       renderCircuit();
