@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Laboratório Virtual de Circuitos Elétricos com Tinkercad (Semáforo) e simulações PhET.">
+  <title>Laboratório Virtual | Circuitos Elétricos</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/laboratorio.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html#inicio">
+      <span class="brand-icon">⚡</span>
+      <span>
+        <strong>Circuitos Elétricos</strong>
+        <small>Laboratório Virtual</small>
+      </span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a href="index.html#inicio">Início</a>
+      <a href="index.html#trilha">Conteúdos</a>
+      <a href="#tinkercad">Semáforo (Tinkercad)</a>
+      <a href="#phet">Simulações PhET</a>
+      <a class="nav-cta" href="index.html#atividade">Responder Roteiro →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero lab-page-hero">
+      <div class="hero-copy">
+        <a class="back-link" href="index.html#trilha">← Voltar para a trilha teórica</a>
+        <span class="eyebrow">EXPERIMENTAÇÃO PRÁTICA</span>
+        <h1>Laboratório de <span>Circuitos Elétricos</span></h1>
+        <p>Explore o projeto do semáforo no Tinkercad e realize medições de tensão, corrente e resistência nos simuladores interativos do PhET.</p>
+      </div>
+    </section>
+
+    <div class="lab-container">
+      <section class="experiment-panel" id="tinkercad">
+        <span class="eyebrow">EXPERIMENTO 01 • TINKERCAD</span>
+        <h2>Circuito de Semáforo</h2>
+        <p>Observe a sequência de acionamento dos LEDs e a função de cada componente no circuito.</p>
+
+        <article class="phet-card tinkercad-highlight">
+          <!-- SUBSTITUA O LINK ABAIXO PELO LINK DE INCORPORAÇÃO DO SEU PROJETO NO TINKERCAD -->
+          <div class="phet-frame-wrap">
+            <iframe
+              src="https://www.tinkercad.com/embed/SEU_CODIGO_DO_PROJETO?editbtn=1"
+              title="Simulação Tinkercad: Semáforo"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="lab-links-bar">
+            <a class="button button-primary" href="https://www.tinkercad.com/things/SEU_CODIGO_DO_PROJETO" target="_blank" rel="noopener noreferrer">Abrir no Tinkercad ↗</a>
+            <a class="button button-light" href="index.html#atividade">Ir para o questionário avaliativo →</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="experiment-panel" id="phet">
+        <span class="eyebrow">EXPERIMENTO 02 • PHET COLORADO</span>
+        <h2>Simulações Interativas de Circuitos</h2>
+        <p>Utilize os instrumentos virtuais (voltímetro e amperímetro) para comprovar as Leis de Ohm e o comportamento de geradores.</p>
+
+        <div class="phet-simulations">
+          <article class="phet-card">
+            <div class="phet-card-heading">
+              <span class="experiment-icon">🔋</span>
+              <div>
+                <h3>Kit de Construção de Circuito: DC</h3>
+                <p>Monte circuitos completos, teste lâmpadas, resistores, chaves e pilhas.</p>
+              </div>
+            </div>
+            <div class="phet-frame-wrap">
+              <iframe
+                src="https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_pt_BR.html"
+                title="Simulação PhET: Kit de Construção de Circuito DC"
+                loading="lazy"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </article>
+
+          <article class="phet-card">
+            <div class="phet-card-heading">
+              <span class="experiment-icon">📏</span>
+              <div>
+                <h3>Resistência em um Fio (2ª Lei de Ohm)</h3>
+                <p>Altere resistividade (ρ), comprimento (L) e área (A) e veja o efeito na resistência.</p>
+              </div>
+            </div>
+            <div class="phet-frame-wrap">
+              <iframe
+                src="https://phet.colorado.edu/sims/html/resistance-in-a-wire/latest/resistance-in-a-wire_pt_BR.html"
+                title="Simulação PhET: Resistência em um Fio"
+                loading="lazy"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="index.html#inicio">
+      <span class="brand-icon">⚡</span>
+      <span>
+        <strong>Circuitos Elétricos</strong>
+        <small>Laboratório Virtual</small>
+      </span>
+    </a>
+    <span>© <span id="year"></span> • Física Interativa</span>
+    <a href="#tinkercad">Voltar ao topo ↑</a>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
