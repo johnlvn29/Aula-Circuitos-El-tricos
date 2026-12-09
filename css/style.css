@@ -538,3 +538,33 @@ footer > a:last-child { color: var(--accent); font-weight: 700; }
   .lesson-image-grid { grid-template-columns: 1fr; }
   footer { flex-wrap: wrap; }
 }
+
+
+/* Frações matemáticas: apresentação convencional, com numerador e denominador empilhados. */
+.math-fraction {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  vertical-align: middle;
+  text-align: center;
+  line-height: 1.12;
+  font-size: 0.88em;
+  margin: 0 0.12em;
+  white-space: nowrap;
+}
+.math-fraction > span:first-child {
+  display: block;
+  padding: 0 0.22em 0.12em;
+  border-bottom: 1.5px solid currentColor;
+}
+.math-fraction > span:last-child {
+  display: block;
+  padding: 0.12em 0.22em 0;
+}
+.formula-panel .math-fraction {
+  font-size: 0.82em;
+}
+.solution-math .math-fraction {
+  font-size: 0.9em;
+}
