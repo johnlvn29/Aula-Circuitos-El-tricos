@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal interativo de Circuitos Elétricos para o Ensino Médio: teoria, simulações PhET, Tinkercad e atividades.">
+  <title>Circuitos Elétricos | Física Interativa</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/laboratorio.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio">
+      <span class="brand-icon">⚡</span>
+      <span>
+        <strong>Circuitos Elétricos</strong>
+        <small>Física • Teoria e Laboratório</small>
+      </span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a href="#inicio">Início</a>
+      <a href="#trilha">Conteúdos</a>
+      <a href="#laboratorio">Laboratório</a>
+      <a href="#atividade">Atividade Avaliativa</a>
+      <a class="nav-cta" href="laboratorio.html">Abrir Lab Completo ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <span class="eyebrow">FÍSICA • ELETRODINÂMICA</span>
+        <h1>Entenda como a energia move os <span>circuitos elétricos.</span></h1>
+        <p>Explore os conceitos fundamentais da eletricidade, teste montagens no Tinkercad e no PhET e registre suas descobertas no roteiro investigativo.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#trilha">Estudar os 6 temas <span>→</span></a>
+          <a class="button button-light" href="#laboratorio">Ir para o laboratório</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="atom">⚡</div>
+        <span class="float-card card-a">U = R · i</span>
+        <span class="float-card card-b">P = U · i</span>
+        <span class="float-card card-c">R = ρ · L / A</span>
+      </div>
+    </section>
+
+    <div class="unit-layout" id="trilha">
+      <aside class="unit-sidebar">
+        <span class="sidebar-label">ROTEIRO DE ESTUDO</span>
+        <a class="active" href="#corrente">01. Corrente elétrica</a>
+        <a href="#tensao">02. Tensão elétrica</a>
+        <a href="#potencia">03. Potência elétrica</a>
+        <a href="#ohm1">04. 1ª Lei de Ohm</a>
+        <a href="#ohm2">05. 2ª Lei de Ohm</a>
+        <a href="#geradores">06. Geradores elétricos</a>
+        <a href="#laboratorio">07. Lab: Tinkercad e PhET</a>
+        <a href="#atividade">08. Responder atividade</a>
+      </aside>
+
+      <div class="unit-content">
+        <!-- 01. CORRENTE -->
+        <section class="lesson-section" id="corrente">
+          <div class="lesson-heading">
+            <span class="lesson-number">01</span>
+            <div>
+              <span class="eyebrow">FLUXO DE CARGAS</span>
+              <h2>Corrente Elétrica</h2>
+            </div>
+          </div>
+          <p>A corrente elétrica é o movimento ordenado de portadores de carga elétrica (como elétrons livres em metais ou íons em soluções) quando submetidos a uma diferença de potencial.</p>
+          <div class="concept-grid">
+            <article class="concept-card concept-blue">
+              <h3>Sentido Real</h3>
+              <p>Nos condutores metálicos, os elétrons se deslocam do polo negativo para o polo positivo da fonte.</p>
+            </article>
+            <article class="concept-card concept-green">
+              <h3>Sentido Convencional</h3>
+              <p>Adotado na análise de circuitos: parte do polo positivo em direção ao polo negativo.</p>
+            </article>
+            <article class="concept-card concept-purple">
+              <h3>Medição</h3>
+              <p>Medida com um <strong>amperímetro</strong> ligado sempre em <strong>série</strong> com o trecho do circuito.</p>
+            </article>
+          </div>
+          <div class="formula-panel">
+            <span>INTENSIDADE DE CORRENTE ELÉTRICA</span>
+            <strong>i = ΔQ / Δt</strong>
+            <small>i = corrente elétrica (Ampère, A) • ΔQ = carga elétrica (Coulomb, C) • Δt = intervalo de tempo (s)</small>
+          </div>
+        </section>
+
+        <!-- 02. TENSÃO -->
+        <section class="lesson-section" id="tensao">
+          <div class="lesson-heading">
+            <span class="lesson-number">02</span>
+            <div>
+              <span class="eyebrow">DIFERENÇA DE POTENCIAL (ddp)</span>
+              <h2>Tensão Elétrica</h2>
+            </div>
+          </div>
+          <p>A tensão elétrica (representada por <strong>U</strong> ou <strong>V</strong>) indica a energia transferida por unidade de carga elétrica entre dois pontos de um circuito. É o “impulso” energético fornecido por pilhas, baterias ou tomadas para manter as cargas em movimento.</p>
+          <div class="formula-panel">
+            <span>TENSÃO ELÉTRICA</span>
+            <strong>U = τ / q</strong>
+            <small>U = tensão elétrica (Volt, V) • τ = trabalho ou energia transferida (Joule, J) • q = carga elétrica (C)</small>
+          </div>
+          <div class="example-note">
+            <strong>Na prática:</strong> para medir a tensão em um componente (como um LED ou resistor), conectamos o <strong>voltímetro em paralelo</strong> com ele.
+          </div>
+        </section>
+
+        <!-- 03. POTÊNCIA -->
+        <section class="lesson-section" id="potencia">
+          <div class="lesson-heading">
+            <span class="lesson-number">03</span>
+            <div>
+              <span class="eyebrow">TRANSFORMAÇÃO DE ENERGIA</span>
+              <h2>Potência Elétrica</h2>
+            </div>
+          </div>
+          <p>A potência elétrica mede a rapidez com que a energia elétrica é transformada em outras formas de energia, como luz (LEDs), calor (chuveiros) ou movimento (motores).</p>
+          <div class="formula-panel">
+            <span>POTÊNCIA ELÉTRICA</span>
+            <strong>P = U · i  |  P = R · i²  |  P = U² / R</strong>
+            <small>P = potência (Watt, W) • U = tensão (V) • i = corrente (A) • R = resistência (Ω)</small>
+          </div>
+          <div class="example-note">
+            <strong>Consumo de energia:</strong> E = P · Δt. Nas contas de luz residenciais, usa-se o <strong>quilowatt-hora (kWh)</strong>.
+          </div>
+        </section>
+
+        <!-- 04. 1ª LEI DE OHM -->
+        <section class="lesson-section" id="ohm1">
+          <div class="lesson-heading">
+            <span class="lesson-number">04</span>
+            <div>
+              <span class="eyebrow">RELAÇÃO ENTRE TENSÃO E CORRENTE</span>
+              <h2>1ª Lei de Ohm</h2>
+            </div>
+          </div>
+          <p>Para um condutor ôhmico mantido à temperatura constante, a razão entre a tensão aplicada (U) e a corrente elétrica (i) que o atravessa é constante e igual à sua resistência elétrica (R).</p>
+          <div class="formula-panel">
+            <span>1ª LEI DE OHM</span>
+            <strong>U = R · i</strong>
+            <small>U = tensão (V) • R = resistência elétrica (Ohm, Ω) • i = corrente elétrica (A)</small>
+          </div>
+          <div class="attention-note">
+            <strong>Aplicação no Semáforo:</strong> usamos resistores em série com cada LED para limitar a corrente elétrica e evitar que o LED queime ao receber tensão da placa.
+          </div>
+        </section>
+
+        <!-- 05. 2ª LEI DE OHM -->
+        <section class="lesson-section" id="ohm2">
+          <div class="lesson-heading">
+            <span class="lesson-number">05</span>
+            <div>
+              <span class="eyebrow">CARACTERÍSTICAS FÍSICAS DO CONDUTOR</span>
+              <h2>2ª Lei de Ohm</h2>
+            </div>
+          </div>
+          <p>A resistência elétrica de um fio condutor homogêneo depende do material de que ele é feito, do seu comprimento e da área de sua seção transversal (espessura).</p>
+          <div class="formula-panel">
+            <span>2ª LEI DE OHM</span>
+            <strong>R = ρ · (L / A)</strong>
+            <small>ρ = resistividade elétrica do material (Ω·m) • L = comprimento do fio (m) • A = área da seção transversal (m²)</small>
+          </div>
+          <div class="concept-grid">
+            <article class="concept-card concept-blue">
+              <h3>Material (ρ)</h3>
+              <p>Bons condutores (cobre, prata) têm baixíssima resistividade; isolantes têm resistividade altíssima.</p>
+            </article>
+            <article class="concept-card concept-green">
+              <h3>Comprimento (L)</h3>
+              <p>Quanto mais longo o fio, maior a oposição à passagem das cargas (R diretamente proporcional a L).</p>
+            </article>
+            <article class="concept-card concept-purple">
+              <h3>Espessura (A)</h3>
+              <p>Quanto mais grosso o fio, mais fácil a passagem da corrente (R inversamente proporcional a A).</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 06. GERADORES ELÉTRICOS -->
+        <section class="lesson-section" id="geradores">
+          <div class="lesson-heading">
+            <span class="lesson-number">06</span>
+            <div>
+              <span class="eyebrow">FONTES DE ENERGIA</span>
+              <h2>Geradores Elétricos</h2>
+            </div>
+          </div>
+          <p>Geradores são dispositivos que transformam outras modalidades de energia (química, mecânica, solar) em energia elétrica. Como todo gerador real possui uma resistência interna (r), parte da energia é dissipada internamente.</p>
+          <div class="formula-panel">
+            <span>EQUAÇÃO DO GERADOR REAL</span>
+            <strong>U = ε - r · i</strong>
+            <small>U = tensão nos terminais (V) • ε = força eletromotriz - fem (V) • r = resistência interna (Ω) • i = corrente (A)</small>
+          </div>
+          <div class="system-grid">
+            <article class="system-card">
+              <span class="system-badge badge-conservative">CIRCUITO ABERTO (i = 0)</span>
+              <h3>Tensão máxima</h3>
+              <p>Quando não há corrente circulando, não há perda interna e a tensão nos terminais é igual à força eletromotriz: <strong>U = ε</strong>.</p>
+            </article>
+            <article class="system-card">
+              <span class="system-badge badge-dissipative">CURTO-CIRCUITO (U = 0)</span>
+              <h3>Corrente de curto-circuito</h3>
+              <p>Ligando os polos diretamente sem resistência externa, a corrente atinge seu valor máximo: <strong>i_cc = ε / r</strong>.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 07. LABORATÓRIO VIRTUAL: TINKERCAD + PHET -->
+        <section class="experiment-panel" id="laboratorio">
+          <span class="eyebrow">PRÁTICA EXPERIMENTAL</span>
+          <h2>Laboratório Virtual: Tinkercad & PhET</h2>
+          <p>Observe a montagem prática do circuito de semáforo no Tinkercad e explore o comportamento de tensão, corrente e resistência nas simulações do PhET.</p>
+
+          <div class="phet-simulations">
+            <!-- EXPERIMENTO DO SEMÁFORO NO TINKERCAD -->
+            <article class="phet-card tinkercad-highlight">
+              <div class="phet-card-heading">
+                <span class="experiment-icon" aria-hidden="true">🚦</span>
+                <div>
+                  <h3>Experimento: Circuito de Semáforo (Tinkercad)</h3>
+                  <p>Analise a ligação dos LEDs (vermelho, amarelo e verde), os resistores limitadores de corrente e a alimentação do circuito.</p>
+                </div>
+              </div>
+
+              <!-- SUBSTITUA O LINK ABAIXO PELO LINK DE INCORPORAÇÃO (EMBED) DO SEU PROJETO NO TINKERCAD -->
+              <div class="phet-frame-wrap">
+                <iframe
+                  src="https://www.tinkercad.com/embed/SEU_CODIGO_DO_PROJETO?editbtn=1"
+                  title="Simulação Tinkercad: Circuito de Semáforo"
+                  loading="lazy"
+                  allowfullscreen>
+                </iframe>
+              </div>
+
+              <div class="lab-links-bar">
+                <a class="button button-primary" href="https://www.tinkercad.com/things/SEU_CODIGO_DO_PROJETO" target="_blank" rel="noopener noreferrer">Abrir projeto do Semáforo no Tinkercad ↗</a>
+                <a class="button button-light" href="laboratorio.html">Abrir página dedicada do Laboratório →</a>
+              </div>
+              <p class="phet-help">Dica: no Tinkercad, deixe o projeto como <strong>Público</strong> e clique em <em>Compartilhar → Incorporar</em> para pegar o link exato.</p>
+            </article>
+
+            <!-- SIMULAÇÃO PHET 1: KIT DE CONSTRUÇÃO DE CIRCUITO -->
+            <article class="phet-card">
+              <div class="phet-card-heading">
+                <span class="experiment-icon" aria-hidden="true">🔋</span>
+                <div>
+                  <h3>PhET: Kit de Construção de Circuito (DC)</h3>
+                  <p>Monte circuitos em série e paralelo, use voltímetro e amperímetro e altere a resistência interna da bateria.</p>
+                </div>
+              </div>
+              <div class="phet-frame-wrap">
+                <iframe
+                  src="https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_pt_BR.html"
+                  title="Simulação PhET: Kit de Construção de Circuito DC"
+                  loading="lazy"
+                  allowfullscreen>
+                </iframe>
+              </div>
+              <a class="phet-fallback-link" href="https://phet.colorado.edu/pt_BR/simulations/circuit-construction-kit-dc" target="_blank" rel="noopener noreferrer">Abrir simulação em tela cheia no PhET ↗</a>
+            </article>
+
+            <!-- SIMULAÇÃO PHET 2: LEI DE OHM -->
+            <article class="phet-card">
+              <div class="phet-card-heading">
+                <span class="experiment-icon" aria-hidden="true">🎛️</span>
+                <div>
+                  <h3>PhET: Lei de Ohm e Resistência</h3>
+                  <p>Altere a tensão (V) e a resistência (R) para observar diretamente a variação na corrente elétrica (I).</p>
+                </div>
+              </div>
+              <div class="phet-frame-wrap">
+                <iframe
+                  src="https://phet.colorado.edu/sims/html/ohms-law/latest/ohms-law_pt_BR.html"
+                  title="Simulação PhET: Lei de Ohm"
+                  loading="lazy"
+                  allowfullscreen>
+                </iframe>
+              </div>
+              <a class="phet-fallback-link" href="https://phet.colorado.edu/pt_BR/simulations/ohms-law" target="_blank" rel="noopener noreferrer">Abrir simulação em tela cheia no PhET ↗</a>
+            </article>
+          </div>
+        </section>
+
+        <!-- 08. FORMULÁRIO INDIVIDUAL DOS ALUNOS (SALVA NO FIRESTORE) -->
+        <section class="activity-form-panel" id="atividade">
+          <span class="eyebrow">REGISTRO INDIVIDUAL • ENVIO AO PROFESSOR</span>
+          <h2>Roteiro Investigativo: Circuitos e Semáforo</h2>
+          <p>Preencha seus dados e responda individualmente com base na teoria e nos experimentos realizados no Tinkercad e no PhET. Suas respostas ficarão registradas para avaliação.</p>
+
+          <form id="studentActivityForm" class="student-form">
+            <div class="student-id-grid">
+              <div class="form-group">
+                <label for="studentName">Nome completo do(a) estudante *</label>
+                <input type="text" id="studentName" name="studentName" placeholder="Ex.: Maria Clara Souza" required minlength="3">
+              </div>
+              <div class="form-group">
+                <label for="studentClass">Turma *</label>
+                <select id="studentClass" name="studentClass" required>
+                  <option value="">Selecione sua turma...</option>
+                  <option value="3º Ano A">3º Ano A</option>
+                  <option value="3º Ano B">3º Ano B</option>
+                  <option value="3º Ano C">3º Ano C</option>
+                  <option value="Outra turma">Outra turma</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="q1">1. No circuito do semáforo montado no Tinkercad, qual é a função dos resistores ligados aos LEDs? Relacione sua resposta com a 1ª Lei de Ohm (U = R · i).</label>
+              <textarea id="q1" name="q1" rows="3" placeholder="Explique o que aconteceria sem o resistor e como ele controla a corrente..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="q2">2. No simulador PhET (Lei de Ohm), mantendo a resistência constante e dobrando a tensão elétrica (U), o que acontece com a corrente elétrica (i)?</label>
+              <select id="q2" name="q2" required>
+                <option value="">Escolha uma alternativa...</option>
+                <option value="A corrente dobra de valor, pois é diretamente proporcional à tensão.">A corrente dobra de valor, pois é diretamente proporcional à tensão.</option>
+                <option value="A corrente cai pela metade.">A corrente cai pela metade.</option>
+                <option value="A corrente permanece constante.">A corrente permanece constante.</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="q3">3. De acordo com a 2ª Lei de Ohm, se substituirmos um fio condutor por outro do mesmo material e comprimento, porém mais fino (menor área A), a resistência aumenta ou diminui? Por quê?</label>
+              <textarea id="q3" name="q3" rows="3" placeholder="Escreva sua justificativa..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="q4">4. Um LED do semáforo opera com tensão de 2 V e corrente de 0,02 A (20 mA). Calcule a potência elétrica dissipada por esse LED quando está aceso.</label>
+              <input type="text" id="q4" name="q4" placeholder="Ex.: P = 0,04 W (mostre o cálculo se desejar)" required>
+            </div>
+
+            <div class="form-group">
+              <label for="q5">5. No Kit de Construção de Circuito do PhET, ao aumentar a resistência interna (r) de uma bateria enquanto o circuito está ligado, o que você observou na leitura do voltímetro conectado aos terminais da bateria?</label>
+              <textarea id="q5" name="q5" rows="3" placeholder="Descreva o que acontece com a tensão útil U = ε - r·i..." required></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="submitBtn" class="button button-primary">Enviar respostas ao professor ✓</button>
+            </div>
+
+            <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#inicio">
+      <span class="brand-icon">⚡</span>
+      <span>
+        <strong>Circuitos Elétricos</strong>
+        <small>Física • Ensino Médio</small>
+      </span>
+    </a>
+    <span>© <span id="year"></span> • Portal de Circuitos Elétricos</span>
+    <a href="#inicio">Voltar ao topo ↑</a>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script type="module" src="js/firebase-respostas.js"></script>
+</body>
+</html>
