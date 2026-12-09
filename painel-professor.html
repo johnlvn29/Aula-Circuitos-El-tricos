@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Painel privado do professor para consultar as respostas dos estudantes no portal de Circuitos Elétricos.">
+  <title>Painel do Professor | Circuitos Elétricos</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/painel-professor.css">
+</head>
+<body class="teacher-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-icon">Ω</span>
+      <span><strong>Circuitos Elétricos</strong><small>Área do professor</small></span>
+    </a>
+    <a class="back-link" href="index.html">← Voltar ao portal</a>
+  </header>
+
+  <main class="teacher-main">
+    <section class="teacher-intro">
+      <span class="eyebrow">ACOMPANHAMENTO PEDAGÓGICO</span>
+      <h1>Painel do professor</h1>
+      <p>Consulte as atividades enviadas pelos estudantes, acompanhe os resultados e exporte os registros.</p>
+    </section>
+
+    <section id="authBox" class="teacher-login" aria-labelledby="loginTitle">
+      <div class="login-symbol">🔐</div>
+      <h2 id="loginTitle">Acesso restrito</h2>
+      <p>Entre com a conta Google autorizada para visualizar as respostas dos estudantes.</p>
+      <button id="googleLoginBtn" class="button button-primary" type="button">Entrar com Google</button>
+      <p id="authStatus" class="form-feedback" role="status" aria-live="polite"></p>
+      <small>Conta autorizada: johnlvn29@gmail.com</small>
+    </section>
+
+    <section id="dashboardArea" hidden>
+      <div class="teacher-toolbar">
+        <div>
+          <h2>Respostas recebidas</h2>
+          <p>Os registros são carregados diretamente do Firestore.</p>
+        </div>
+        <div class="toolbar-actions">
+          <button id="refreshBtn" class="button button-light" type="button">↻ Atualizar</button>
+          <button id="exportCsvBtn" class="button button-primary" type="button">⇩ Exportar CSV / Excel</button>
+          <button id="logoutBtn" class="button button-light" type="button">Sair</button>
+        </div>
+      </div>
+
+      <div class="teacher-filters" aria-label="Filtros das respostas">
+        <label>Turma
+          <select id="filterClass">
+            <option value="TODAS">Todas as turmas</option>
+          </select>
+        </label>
+        <label>Aluno
+          <input id="filterStudent" type="search" placeholder="Digite o nome do aluno">
+        </label>
+        <label>Conteúdo
+          <select id="filterTopic">
+            <option value="TODOS">Todos os conteúdos</option>
+          </select>
+        </label>
+      </div>
+
+      <p id="responsesCount" class="responses-count" aria-live="polite">Carregando registros...</p>
+      <div id="responsesList" class="responses-list" aria-live="polite">
+        <p>Carregando respostas do Firestore...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Portal de Circuitos Elétricos • Área restrita do professor</span>
+    <a href="index.html">Voltar ao conteúdo</a>
+  </footer>
+  <script type="module" src="js/firebase-respostas.js"></script>
+</body>
+</html>
