@@ -1,7 +1,7 @@
 // Integração com Firebase Firestore e Firebase Auth com Google (SDK Modular v11)
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBjGR1A2hIoKFLaFgxO47EbC5jY0pEHhAI",
@@ -15,7 +15,6 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
-const googleProvider = new GoogleAuthProvider();
 const COLLECTION_NAME = "respostas_circuitos";
 
 function escapeHtml(value) {
@@ -141,7 +140,9 @@ if (topicQuizForm) {
 }
 
 // Painel do professor
-const googleLoginBtn = document.getElementById("googleLoginBtn");
+const teacherLoginForm = document.getElementById("teacherLoginForm");
+const teacherEmail = document.getElementById("teacherEmail");
+const teacherPassword = document.getElementById("teacherPassword");
 const authBox = document.getElementById("authBox");
 const authStatus = document.getElementById("authStatus");
 const dashboardArea = document.getElementById("dashboardArea");
@@ -220,7 +221,7 @@ function populateFilters() {
   }
 }
 
-if (googleLoginBtn) {
+if (teacherLoginForm) {
   onAuthStateChanged(auth, async user => {
     if (user && user.email?.toLowerCase() === "johnlvn29@gmail.com") {
       authBox.hidden = true;
@@ -232,29 +233,39 @@ if (googleLoginBtn) {
       authBox.hidden = false;
       if (user) {
         authStatus.className = "form-feedback error";
-        authStatus.textContent = "Esta conta não tem autorização para acessar o painel. Entre com johnlvn29@gmail.com.";
+        authStatus.textContent = "Esta conta não tem autorização para acessar o painel.";
         await signOut(auth);
       }
     }
   });
-  googleLoginBtn.addEventListener("click", async () => {
+  teacherLoginForm.addEventListener("submit", async event => {
+    event.preventDefault();
     authStatus.className = "form-feedback";
     authStatus.textContent = "";
-    try { await signInWithPopup(auth, googleProvider); }
-    catch (error) {
-      console.error("Erro no login com Google:", error);
-      authStatus.className = "form-feedback error";
+    const submitBtn = teacherLoginForm.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Entrando...";
+    try {
+      await signInWithEmailAndPassword(auth, teacherEmail.value.trim(), teacherPassword.value);
+      teacherPassword.value = "";
+    } catch (error) {
+      console.error("Erro no login do professor:", error);
       const messages = {
-        "auth/unauthorized-domain": "Este domínio não está autorizado no Firebase Authentication.",
-        "auth/operation-not-allowed": "O provedor Google não está habilitado neste projeto Firebase.",
-        "auth/popup-blocked": "O navegador bloqueou a janela de login. Permita pop-ups para este site e tente novamente.",
-        "auth/popup-closed-by-user": "A janela de login foi fechada antes da conclusão.",
-        "auth/cancelled-popup-request": "Já existe uma tentativa de login em andamento. Aguarde e tente novamente.",
-        "auth/network-request-failed": "Falha de conexão durante o login. Verifique a internet e tente novamente.",
-        "auth/auth-domain-config-required": "O domínio de autenticação do Firebase precisa ser conferido."
+        "auth/invalid-email": "O formato do e-mail é inválido.",
+        "auth/missing-password": "Digite sua senha.",
+        "auth/invalid-credential": "E-mail ou senha incorretos.",
+        "auth/user-not-found": "Não encontramos uma conta com esse e-mail.",
+        "auth/wrong-password": "Senha incorreta.",
+        "auth/too-many-requests": "Muitas tentativas. Aguarde um pouco e tente novamente.",
+        "auth/operation-not-allowed": "O método E-mail/senha não está habilitado no Firebase.",
+        "auth/network-request-failed": "Falha de conexão. Verifique sua internet."
       };
       const code = error?.code || "erro-desconhecido";
-      authStatus.textContent = (messages[code] || "O Firebase recusou ou não concluiu a autenticação.") + " Código: " + code;
+      authStatus.className = "form-feedback error";
+      authStatus.textContent = (messages[code] || "Não foi possível entrar.") + " Código: " + code;
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Entrar";
     }
   });
   filterClass?.addEventListener("change", renderResponses);
