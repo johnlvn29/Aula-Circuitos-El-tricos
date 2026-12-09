@@ -133,11 +133,11 @@
         ]
       },
       tensao: {
-        objective: '<strong>Missão 2 — Tensão:</strong> conecte o voltímetro em paralelo com R₂ = 20 Ω. Os resistores R₁ = 10 Ω e R₂ = 20 Ω estão em série com uma fonte de 9 V.',
+        objective: '<strong>Missão 2 — Circuito misto:</strong> o circuito tem uma fonte de 22 V, um resistor R₁ = 10 Ω em série e dois resistores em paralelo: R₂ = 20 Ω e R₃ = 30 Ω. Meça a tensão em R₁ e a corrente em cada ramo do paralelo.',
         slots: [
-          {id:'serie',x:350,y:55,type:'series',label:'Em série no fio',amp:'0,30 A',errV:'Ligação incorreta! O voltímetro deve ficar em paralelo com o componente cuja tensão queremos medir.',okA:'O amperímetro em série mede 0,30 A. Nesta missão, use o voltímetro para medir a tensão em R₂.'},
-          {id:'r1',x:465,y:135,type:'parallel',label:'Em paralelo com R₁',volt:'3,00 V',okV:'Boa! Você mediu 3,00 V em R₁. Agora tente medir a tensão em R₂.',errA:'O amperímetro não deve ser ligado em paralelo: essa ligação pode provocar um curto-circuito.'},
-          {id:'r2',x:465,y:265,type:'parallel',label:'Em paralelo com R₂',volt:'6,00 V',okV:'Excelente! O voltímetro está em paralelo com R₂. Como i = 9/30 = 0,30 A, U₂ = R₂ · i = 20 · 0,30 = 6,00 V.',errA:'O amperímetro não deve ser ligado em paralelo: essa ligação pode provocar um curto-circuito.'}
+          {id:'tensaoSerie',x:295,y:145,type:'voltage',label:'Tensão em R₁',volt:'10,00 V',okV:'Correto! O voltímetro está em paralelo com R₁ e mede 10,00 V.',errA:'O amperímetro deve ser ligado em série com o ramo. Este ponto é para medir a tensão em R₁.'},
+          {id:'correnteR2',x:450,y:115,type:'current',label:'Corrente em R₂',amp:'0,60 A',okA:'Muito bem! A corrente no ramo de R₂ = 20 Ω é 0,60 A.',errV:'O voltímetro deve ser ligado em paralelo com o componente. Aqui, o amperímetro mede a corrente do ramo.'},
+          {id:'correnteR3',x:590,y:115,type:'current',label:'Corrente em R₃',amp:'0,40 A',okA:'Excelente! A corrente no ramo de R₃ = 30 Ω é 0,40 A, diferente da corrente no outro ramo.',errV:'O voltímetro deve ser ligado em paralelo com o componente. Aqui, o amperímetro mede a corrente do ramo.'}
         ]
       },
       misto: {
@@ -165,12 +165,19 @@
     function updateReadings() {
       let a = '— A', v = '— V';
       const slots = missions[mode].slots;
-      Object.entries(placements).forEach(([id,meter]) => {
-        const slot = slots.find(item => item.id === id);
-        if (!slot) return;
-        if (meter === 'A' && slot.type === 'series') a = slot.amp;
-        if (meter === 'V' && slot.type === 'parallel') v = slot.volt;
-      });
+      if (mode === 'tensao') {
+        const i2 = placements.correnteR2 ? 'R₂: 0,60 A' : 'R₂: —';
+        const i3 = placements.correnteR3 ? 'R₃: 0,40 A' : 'R₃: —';
+        a = i2 + ' | ' + i3;
+        v = placements.tensaoSerie ? '10,00 V' : '— V';
+      } else {
+        Object.entries(placements).forEach(([id,meter]) => {
+          const slot = slots.find(item => item.id === id);
+          if (!slot) return;
+          if (meter === 'A' && slot.type === 'series') a = slot.amp;
+          if (meter === 'V' && slot.type === 'parallel') v = slot.volt;
+        });
+      }
       displayAmp.textContent = a;
       displayVolt.textContent = v;
     }
@@ -178,23 +185,57 @@
     function placeInstrument(id) {
       const slot = missions[mode].slots.find(item => item.id === id);
       if (!slot) return;
-      const validConnection = selected === 'A' ? slot.type === 'series' : slot.type === 'parallel';
+      const validConnection = mode === 'tensao'
+        ? (selected === 'A' ? slot.type === 'current' : slot.type === 'voltage')
+        : (selected === 'A' ? slot.type === 'series' : slot.type === 'parallel');
       if (!validConnection) {
         setFeedback(selected === 'A' ? slot.errA : slot.errV, 'warn');
         return;
       }
-      Object.keys(placements).forEach(key => { if (placements[key] === selected) delete placements[key]; });
+      if (mode !== 'tensao') {
+        Object.keys(placements).forEach(key => { if (placements[key] === selected) delete placements[key]; });
+      }
       placements[id] = selected;
       setFeedback(selected === 'A' ? slot.okA : slot.okV, 'ok');
-
       updateReadings();
       renderCircuit();
+      if (mode === 'tensao' && placements.tensaoSerie === 'V' && placements.correnteR2 === 'A' && placements.correnteR3 === 'A') {
+        setFeedback('Desafio concluído! R₁ está com 10,00 V; no paralelo, R₂ conduz 0,60 A e R₃ conduz 0,40 A. As correntes são diferentes porque as resistências dos ramos são diferentes.', 'ok');
+      }
       if (mode === 'misto' && placements.serie === 'A' && placements.r2 === 'V') {
         setFeedback('Parabéns! Desafio concluído: amperímetro em série (0,30 A) e voltímetro em paralelo com R₂ (6,00 V).', 'ok');
       }
     }
 
     function renderCircuit() {
+      if (mode === 'tensao') {
+        let drawing = '<path class="wire" d="M110 80 H250 M340 80 H450 V320 H110 V80"/>' +
+          '<path class="wire" d="M450 80 H590 V320 H450"/>' +
+          '<rect x="72" y="145" width="70" height="110" fill="#fff"/><line x1="86" y1="175" x2="128" y2="175" stroke="#0f223d" stroke-width="6"/><line x1="96" y1="195" x2="118" y2="195" stroke="#0f223d" stroke-width="3"/><line x1="86" y1="215" x2="128" y2="215" stroke="#0f223d" stroke-width="6"/><text x="65" y="164" font-size="15" font-weight="800" fill="#dc2626">+</text><text x="65" y="238" font-size="15" font-weight="800" fill="#1d5fd6">−</text><text x="20" y="202" font-size="14" font-weight="800" fill="#0f223d">22 V</text>' +
+          '<rect x="245" y="61" width="100" height="38" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="3"/><text x="295" y="85" text-anchor="middle" font-size="13" font-weight="800" fill="#78350f">R₁ = 10 Ω</text>' +
+          '<path class="wire" d="M450 80 V145 M450 215 V320 M590 80 V145 M590 215 V320"/>' +
+          '<rect x="432" y="145" width="36" height="70" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="3"/><text x="480" y="183" font-size="13" font-weight="800" fill="#0f223d">R₂ = 20 Ω</text>' +
+          '<rect x="572" y="145" width="36" height="70" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="3"/><text x="615" y="183" font-size="13" font-weight="800" fill="#0f223d">R₃ = 30 Ω</text>' +
+          '<path d="M250 105 V145 H340 V105" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/>' +
+          '<text x="450" y=" forty" font-size="12" fill="#0f223d">Ramo 1</text><text x="590" y="40" font-size="12" fill="#0f223d">Ramo 2</text>';
+        const slotsMarkup = missions.tensao.slots.map(slot => {
+          const meter = placements[slot.id];
+          if (meter) {
+            const color = meter === 'A' ? '#b91c1c' : '#1d4ed8';
+            const fill = meter === 'A' ? '#fee2e2' : '#dbeafe';
+            const reading = meter === 'A' ? slot.amp : slot.volt;
+            return '<g class="slot-target" data-slot="' + slot.id + '" tabindex="0" role="button" aria-label="' + (meter === 'A' ? 'Amperímetro' : 'Voltímetro') + ' conectado: ' + slot.label + '"><circle cx="' + slot.x + '" cy="' + slot.y + '" r="22" fill="' + fill + '" stroke="' + color + '" stroke-width="3"/><text x="' + slot.x + '" y="' + (slot.y+5) + '" text-anchor="middle" font-size="16" font-weight="800" fill="' + color + '">' + meter + '</text><text x="' + slot.x + '" y="' + (slot.y-29) + '" text-anchor="middle" font-size="12" font-weight="800" fill="' + color + '">' + reading + '</text></g>';
+          }
+          return '<g class="slot-target" data-slot="' + slot.id + '" tabindex="0" role="button" aria-label="Ponto de conexão: ' + slot.label + '"><rect class="slot-box" x="' + (slot.x-24) + '" y="' + (slot.y-19) + '" width="48" height="38" rx="9"/><text x="' + slot.x + '" y="' + (slot.y+5) + '" text-anchor="middle" font-size="14" font-weight="800" fill="#475569">?</text><text x="' + slot.x + '" y="' + (slot.y+34) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">' + slot.label + '</text></g>';
+        }).join('');
+        svg.innerHTML = drawing + slotsMarkup;
+        svg.querySelectorAll('.slot-target').forEach(el => {
+          const activate = () => placeInstrument(el.dataset.slot);
+          el.addEventListener('click', activate);
+          el.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); activate(); } });
+        });
+        return;
+      }
       const two = mode !== 'corrente';
       let drawing = '<path class="wire" d="M110 55 H610 V335 H110 V55"/>' +
         '<rect x="78" y="155" width="64" height="82" fill="#fff"/>' +
