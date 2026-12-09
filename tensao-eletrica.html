@@ -17,8 +17,8 @@
     <nav id="mainNav">
       <a href="index.html">Início</a>
       <a href="index.html#tensao">Tópico</a>
-      <a href="#dia-a-dia">Dia a dia</a>
-      <a href="#questionario">Questionário</a>
+      <a href="#curiosidade">Dia a dia</a>
+      <a href="#atividade">Questionário</a>
     </nav>
   </header>
 
@@ -37,35 +37,36 @@
     <div class="unit-layout">
       <aside class="unit-sidebar">
         <span class="sidebar-label">NESTE TÓPICO</span>
-        <a class="active" href="#conceito">1. Conceito e fórmula</a>
-        <a href="#resolvida">2. Questão resolvida</a>
-        <a href="#dia-a-dia">3. Utilização no dia a dia</a>
-        <a href="#questionario">4. Questionário</a>
+        <a class="active" href="#conceito">1. O que é?</a>
+        <a href="#depende">2. O que representa?</a>
+        <a href="#formula">3. Fórmula</a>
+        <a href="#exemplo">4. Exemplo resolvido</a>
+        <a href="#curiosidade">5. Você sabia?</a>
+        <a href="#atividade">6. Atividade</a>
       </aside>
 
       <div class="unit-content">
+        
         <section class="lesson-section" id="conceito">
-          <div class="lesson-heading">
-            <span class="lesson-number">01</span>
-            <div>
-              <span class="eyebrow">FUNDAMENTOS</span>
-              <h2>Tensão Elétrica</h2>
-            </div>
-          </div>
-          <p>A tensão elétrica (ddp) mede a energia transferida por unidade de carga elétrica entre dois pontos de um circuito.</p>
-          <p>Sem diferença de potencial, não há movimento ordenado de cargas. O voltímetro é sempre ligado em paralelo entre dois pontos.</p>
-          <div class="formula-panel">
-            <span>FÓRMULA</span>
-            <strong>U = τ / q</strong>
-            <small>U = tensão (V) • τ = energia/trabalho (J) • q = carga (C)</small>
-          </div>
+          <div class="lesson-heading"><span class="lesson-number">01</span><div><span class="eyebrow">O QUE É?</span><h2>Tensão Elétrica: o que é?</h2></div></div>
+          <p>A tensão elétrica, também chamada de diferença de potencial (ddp), indica a energia transferida por unidade de carga entre dois pontos de um circuito.</p>
         </section>
 
-        <section class="lesson-section" id="resolvida">
+        <section class="lesson-section" id="depende">
+          <div class="lesson-heading"><span class="lesson-number">02</span><div><span class="eyebrow">ENTENDA</span><h2>O que a tensão elétrica representa?</h2></div></div>
+          <p>A tensão indica quanto de energia é transferida para cada unidade de carga elétrica. Ela é fornecida por fontes, como pilhas e baterias. Para medir a diferença de potencial entre dois pontos, utilizamos o voltímetro, ligado em paralelo.</p>
+        </section>
+
+        <section class="lesson-section" id="formula">
+          <div class="lesson-heading"><span class="lesson-number">03</span><div><span class="eyebrow">FÓRMULA</span><h2>Como calcular?</h2></div></div>
+          <p>Para representar matematicamente essa relação, utilizamos a expressão:</p>
+          <div class="formula-panel"><span>FÓRMULA</span><strong>U = τ / q</strong><small>U = tensão elétrica (V) • τ = energia ou trabalho (J) • q = carga elétrica (C)</small></div>
+        </section>
+<section class="lesson-section" id="exemplo">
           <div class="lesson-heading">
-            <span class="lesson-number">02</span>
+            <span class="lesson-number">04</span>
             <div>
-              <span class="eyebrow">EXEMPLO PRÁTICO</span>
+              <span class="eyebrow">EXEMPLO RESOLVIDO</span>
               <h2>Questão Resolvida</h2>
             </div>
           </div>
@@ -79,12 +80,12 @@
           </div>
         </section>
 
-        <section class="lesson-section" id="dia-a-dia">
+        <section class="lesson-section" id="curiosidade">
           <div class="lesson-heading">
-            <span class="lesson-number">03</span>
+            <span class="lesson-number">05</span>
             <div>
-              <span class="eyebrow">APLICAÇÃO COTIDIANA</span>
-              <h2>Utilização no Dia a Dia</h2>
+              <span class="eyebrow">VOCÊ SABIA? • NO DIA A DIA</span>
+              <h2>Você sabia? Como isso aparece no dia a dia?</h2>
             </div>
           </div>
           <p>Pilhas de 1,5 V, baterias recarregáveis e tomadas residenciais fornecem a tensão necessária para o funcionamento de aparelhos domésticos e eletrônicos.</p>
@@ -98,12 +99,10 @@
               <figcaption>Leitura de grandezas em laboratório</figcaption>
             </figure>
           </div>
-        </section>
-
-        <section class="quiz-panel" id="questionario">
-          <span class="eyebrow">ATIVIDADE DO TÓPICO</span>
-          <h2>Questionário</h2>
-          <p>Informe seu nome para que o professor saiba quem respondeu.</p>
+        </section><section class="quiz-panel" id="atividade">
+          <span class="eyebrow">06. HORA DE PRATICAR</span>
+          <h2>Vamos testar o que aprendemos?</h2>
+          <p>Responda às questões e confira seu resultado. Seu nome e sua turma serão registrados para que o professor possa consultar suas respostas.</p>
 
           <form id="topicQuizForm" data-topic="Tensão Elétrica">
             <div class="student-id-grid">
@@ -113,7 +112,7 @@
               </div>
               <div class="form-group">
                 <label for="quizStudentClass">Turma</label>
-                <select id="quizStudentClass" name="quizStudentClass">
+                <select id="quizStudentClass" name="quizStudentClass" required>
                   <option value="">Selecione...</option>
                   <option value="1º Ano">1º Ano</option>
                   <option value="2º Ano">2º Ano</option>
@@ -148,7 +147,6 @@
             <div id="quizSaveFeedback" class="form-feedback" role="status" aria-live="polite"></div>
           </form>
         </section>
-
         <a class="back-to-unit" href="index.html#tensao">← Voltar para a página principal</a>
       </div>
     </div>
