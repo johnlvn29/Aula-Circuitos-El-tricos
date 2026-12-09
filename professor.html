@@ -26,22 +26,12 @@
     <section class="activity-form-panel">
       <span class="eyebrow">ACOMPANHAMENTO DE TURMAS</span>
       <h2>Respostas Enviadas pelos Estudantes</h2>
-      <p>Faça login com sua conta Google/e-mail autorizada no Firebase Authentication para carregar as respostas salvas no Firestore ou exportá-las em CSV.</p>
+      <p>Entre com a sua conta Google ativada no Firebase Authentication para carregar as respostas salvas no Firestore ou exportá-las em CSV.</p>
 
       <div id="authBox" class="auth-box">
-        <form id="teacherLoginForm" class="student-id-grid">
-          <div class="form-group">
-            <label for="teacherEmail">E-mail do professor</label>
-            <input type="email" id="teacherEmail" placeholder="professor@escola.com" required>
-          </div>
-          <div class="form-group">
-            <label for="teacherPassword">Senha</label>
-            <input type="password" id="teacherPassword" placeholder="Sua senha cadastrada no Firebase" required>
-          </div>
-          <div class="form-actions">
-            <button type="submit" class="button button-primary">Entrar e carregar respostas</button>
-          </div>
-        </form>
+        <div class="form-actions">
+          <button type="button" id="googleLoginBtn" class="button button-primary">Entrar com o Google</button>
+        </div>
         <div id="authStatus" class="form-feedback"></div>
       </div>
 
