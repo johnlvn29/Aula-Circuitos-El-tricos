@@ -244,7 +244,17 @@ if (googleLoginBtn) {
     catch (error) {
       console.error("Erro no login com Google:", error);
       authStatus.className = "form-feedback error";
-      authStatus.textContent = "Não foi possível entrar com o Google. Confira o Firebase Authentication e os domínios autorizados.";
+      const messages = {
+        "auth/unauthorized-domain": "Este domínio não está autorizado no Firebase Authentication.",
+        "auth/operation-not-allowed": "O provedor Google não está habilitado neste projeto Firebase.",
+        "auth/popup-blocked": "O navegador bloqueou a janela de login. Permita pop-ups para este site e tente novamente.",
+        "auth/popup-closed-by-user": "A janela de login foi fechada antes da conclusão.",
+        "auth/cancelled-popup-request": "Já existe uma tentativa de login em andamento. Aguarde e tente novamente.",
+        "auth/network-request-failed": "Falha de conexão durante o login. Verifique a internet e tente novamente.",
+        "auth/auth-domain-config-required": "O domínio de autenticação do Firebase precisa ser conferido."
+      };
+      const code = error?.code || "erro-desconhecido";
+      authStatus.textContent = (messages[code] || "O Firebase recusou ou não concluiu a autenticação.") + " Código: " + code;
     }
   });
   filterClass?.addEventListener("change", renderResponses);
