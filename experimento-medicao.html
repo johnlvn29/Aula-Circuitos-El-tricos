@@ -210,7 +210,7 @@
 
     function renderCircuit() {
       if (mode === 'tensao') {
-        let drawing = '<path class="wire" d="M110 80 H250 M340 80 H450 M450 80 H590 M450 320 H110 V80"/>' +
+        let drawing = '<path class="wire" d="M110 80 H250 M340 80 H450 M450 80 H590 M590 320 H450 H110 V80"/>' +
           '<rect x="72" y="145" width="70" height="110" fill="#fff"/><line x1="86" y1="175" x2="128" y2="175" stroke="#0f223d" stroke-width="6"/><line x1="96" y1="195" x2="118" y2="195" stroke="#0f223d" stroke-width="3"/><line x1="86" y1="215" x2="128" y2="215" stroke="#0f223d" stroke-width="6"/><text x="65" y="164" font-size="15" font-weight="800" fill="#dc2626">+</text><text x="65" y="238" font-size="15" font-weight="800" fill="#1d5fd6">−</text><text x="20" y="202" font-size="14" font-weight="800" fill="#0f223d">22 V</text>' +
           '<rect x="245" y="61" width="100" height="38" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="3"/><text x="295" y="85" text-anchor="middle" font-size="13" font-weight="800" fill="#78350f">R₁ = 10 Ω</text>' +
           '<path class="wire" d="M450 80 V145 M450 215 V320 M590 80 V145 M590 215 V320"/>' +
