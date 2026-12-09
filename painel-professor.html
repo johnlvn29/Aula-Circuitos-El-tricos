@@ -28,10 +28,16 @@
     <section id="authBox" class="teacher-login" aria-labelledby="loginTitle">
       <div class="login-symbol">🔐</div>
       <h2 id="loginTitle">Acesso restrito</h2>
-      <p>Entre com a conta Google autorizada para visualizar as respostas dos estudantes.</p>
-      <button id="googleLoginBtn" class="button button-primary" type="button">Entrar com Google</button>
+      <p>Entre com seu e-mail e senha para visualizar as respostas dos estudantes.</p>
+      <form id="teacherLoginForm" class="teacher-login-form">
+        <label for="teacherEmail">E-mail</label>
+        <input id="teacherEmail" name="email" type="email" autocomplete="username" placeholder="Seu e-mail" required>
+        <label for="teacherPassword">Senha</label>
+        <input id="teacherPassword" name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+        <button class="button button-primary" type="submit">Entrar</button>
+      </form>
       <p id="authStatus" class="form-feedback" role="status" aria-live="polite"></p>
-      <small>Conta autorizada: johnlvn29@gmail.com</small>
+      <small>Acesso exclusivo do professor.</small>
     </section>
 
     <section id="dashboardArea" hidden>
