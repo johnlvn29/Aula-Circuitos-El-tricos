@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Experimento interativo para aprender a medir corrente elétrica com amperímetro e tensão com voltímetro.">
+  <title>Experimento: Medindo tensão e corrente | Circuitos Elétricos</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/laboratorio.css">
+  <style>
+    .measurement-lab { display:grid; gap:18px; }
+    .mission-tabs { display:flex; flex-wrap:wrap; gap:9px; }
+    .mission-tab { border:1px solid #cbd7e7; border-radius:10px; background:#fff; color:#0f223d; padding:11px 14px; font:700 13px 'DM Sans',sans-serif; cursor:pointer; }
+    .mission-tab[aria-pressed="true"] { background:#1d5fd6; border-color:#1d5fd6; color:#fff; }
+    .mission-objective { margin:0; padding:14px 16px; border-radius:11px; background:#eef5ff; border:1px solid #cbdcf7; color:#17365f; font-size:14px; }
+    .measurement-grid { display:grid; grid-template-columns:260px minmax(0,1fr); gap:18px; align-items:start; }
+    .instrument-panel { display:grid; gap:12px; padding:15px; border:1px solid #dfe7f2; border-radius:14px; background:#f8faff; }
+    .instrument-panel h2 { margin:0; font-size:16px; }
+    .instrument-panel > p { margin:0; color:#556982; font-size:12.5px; }
+    .instrument-card { border:2px solid #cbd7e7; border-radius:12px; padding:13px; background:#fff; cursor:pointer; text-align:left; color:#0f223d; font:inherit; }
+    .instrument-card[aria-pressed="true"] { border-color:#1d5fd6; background:#f0f6ff; box-shadow:0 0 0 3px #1d5fd622; }
+    .instrument-card:focus-visible,.mission-tab:focus-visible,.slot-target:focus-visible { outline:3px solid #f59e0b; outline-offset:3px; }
+    .instrument-symbol { display:grid; place-items:center; width:34px; height:34px; border-radius:50%; font-weight:800; margin-bottom:7px; }
+    .instrument-card[data-meter="A"] .instrument-symbol { background:#fee2e2; color:#b91c1c; border:2px solid #ef4444; }
+    .instrument-card[data-meter="V"] .instrument-symbol { background:#dbeafe; color:#1d4ed8; border:2px solid #3b82f6; }
+    .instrument-card strong { display:block; }
+    .instrument-card small { display:block; margin-top:4px; color:#556982; font-size:12px; line-height:1.45; }
+    .meter-reading { margin-top:9px; padding:8px; border-radius:8px; background:#102647; color:#7dd3fc; text-align:center; font:700 17px monospace; }
+    .instrument-card[data-meter="A"] .meter-reading { color:#fca5a5; }
+    .circuit-stage { min-width:0; padding:12px; border:1px solid #dfe7f2; border-radius:14px; background:#fff; }
+    .circuit-svg { display:block; width:100%; height:auto; }
+    .wire { fill:none; stroke:#24364d; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
+    .slot-target { cursor:pointer; }
+    .slot-target .slot-box { fill:#fff; stroke:#64748b; stroke-width:2.5; stroke-dasharray:5 4; }
+    .slot-target:hover .slot-box { fill:#e8f0fe; stroke:#1d5fd6; }
+    .slot-target text { pointer-events:none; font-family:'DM Sans',sans-serif; }
+    .feedback-banner { padding:14px 16px; border-radius:11px; background:#f1f5fb; border:1px solid #d5e0ee; color:#1e3554; font-size:13.5px; font-weight:700; line-height:1.5; }
+    .feedback-banner.ok { background:#e7f8f0; border-color:#a7e3c6; color:#116646; }
+    .feedback-banner.warn { background:#fef2f2; border-color:#fecaca; color:#991b1b; }
+    .measurement-notes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .measurement-notes article { padding:13px 15px; border-radius:11px; background:#f8faff; border:1px solid #dfe7f2; }
+    .measurement-notes h3 { margin:0 0 4px; font-size:14px; }
+    .measurement-notes p { margin:0; color:#556982; font-size:12.5px; }
+    .reset-row { display:flex; justify-content:flex-end; }
+    @media(max-width:800px) { .measurement-grid { grid-template-columns:1fr; } }
+    @media(max-width:560px) { .measurement-notes { grid-template-columns:1fr; } .mission-tab { flex:1 1 100%; text-align:left; } .circuit-stage { padding:4px; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-icon">⚡</span><span><strong>Circuitos Elétricos</strong><small>Experimento interativo</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a href="index.html">Início</a><a href="index.html#trilha">Temas</a><a href="laboratorio.html">Laboratório</a><a class="nav-cta" href="index.html#atividade">Roteiro →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner"><div class="hero-copy">
+        <a class="back-link" href="laboratorio.html">← Voltar ao Laboratório</a>
+        <span class="eyebrow">EXPERIMENTO INTERATIVO</span>
+        <h1>Medindo <span>tensão</span> e <span>corrente</span></h1>
+        <p>Escolha o instrumento, conecte-o ao circuito e descubra como realizar medições elétricas com segurança.</p>
+      </div></div>
+    </section>
+
+    <div class="lab-container">
+      <section class="experiment-panel measurement-lab">
+        <div class="mission-tabs" role="group" aria-label="Etapas do experimento">
+          <button class="mission-tab" type="button" data-mode="corrente" aria-pressed="true">1. Medir corrente</button>
+          <button class="mission-tab" type="button" data-mode="tensao" aria-pressed="false">2. Medir tensão</button>
+          <button class="mission-tab" type="button" data-mode="misto" aria-pressed="false">3. Desafio completo</button>
+        </div>
+
+        <div id="missionObjective" class="mission-objective"><strong>Missão:</strong> conecte o amperímetro em série para medir a corrente em um resistor de 18 Ω ligado a uma fonte de 9 V.</div>
+
+        <div class="measurement-grid">
+          <aside class="instrument-panel">
+            <h2>Escolha o instrumento</h2>
+            <p>Clique em um instrumento e depois no ponto indicado no circuito. Você também pode arrastar o instrumento até o ponto.</p>
+            <button type="button" class="instrument-card" id="cardAmp" data-meter="A" aria-pressed="true">
+              <span class="instrument-symbol">A</span><strong>Amperímetro</strong>
+              <small>Mede a corrente elétrica. Deve ser ligado em série e possui resistência interna ideal muito baixa.</small>
+              <span class="meter-reading" id="displayAmp">— A</span>
+            </button>
+            <button type="button" class="instrument-card" id="cardVolt" data-meter="V" aria-pressed="false">
+              <span class="instrument-symbol">V</span><strong>Voltímetro</strong>
+              <small>Mede a tensão elétrica. Deve ser ligado em paralelo e possui resistência interna ideal muito alta.</small>
+              <span class="meter-reading" id="displayVolt">— V</span>
+            </button>
+            <button type="button" id="clearMetersBtn" class="button button-light">↺ Limpar conexões</button>
+          </aside>
+
+          <div class="circuit-stage">
+            <svg id="circuitSvg" class="circuit-svg" viewBox="0 0 720 390" role="img" aria-label="Circuito elétrico interativo. Selecione os pontos de conexão para posicionar os instrumentos."></svg>
+          </div>
+        </div>
+
+        <div id="simFeedback" class="feedback-banner" role="status" aria-live="polite">Selecione um instrumento e clique em um dos pontos indicados no circuito.</div>
+
+        <div class="measurement-notes">
+          <article><h3>Por que o amperímetro fica em série?</h3><p>Assim, a corrente que atravessa o componente também atravessa o instrumento. Ligá-lo em paralelo pode provocar um curto-circuito.</p></article>
+          <article><h3>Por que o voltímetro fica em paralelo?</h3><p>Ele compara os potenciais elétricos nos dois terminais do componente. Em série, sua alta resistência dificulta a passagem da corrente.</p></article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer><a class="brand" href="index.html"><span class="brand-icon">⚡</span><span><strong>Circuitos Elétricos</strong><small>Física</small></span></a><span>© <span id="year"></span> • Circuitos Elétricos</span><a href="#">Voltar ao topo ↑</a></footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    const svg = document.getElementById('circuitSvg');
+    const feedback = document.getElementById('simFeedback');
+    const objective = document.getElementById('missionObjective');
+    const displayAmp = document.getElementById('displayAmp');
+    const displayVolt = document.getElementById('displayVolt');
+    const cardAmp = document.getElementById('cardAmp');
+    const cardVolt = document.getElementById('cardVolt');
+    const tabs = [...document.querySelectorAll('.mission-tab')];
+    let mode = 'corrente';
+    let selected = 'A';
+    let placements = {};
+
+    const missions = {
+      corrente: {
+        objective: '<strong>Missão 1 — Corrente:</strong> conecte o amperímetro em série para medir a corrente em um resistor de 18 Ω ligado a uma fonte de 9 V.',
+        slots: [
+          {id:'serie',x:350,y:55,type:'series',label:'Em série',amp:'0,50 A',okA:'Muito bem! O amperímetro está em série. Pela Lei de Ohm, i = U/R = 9/18 = 0,50 A.',errV:'O voltímetro não deve ser ligado em série: sua resistência interna muito alta dificulta a passagem da corrente.'},
+          {id:'resistor',x:560,y:195,type:'parallel',label:'Em paralelo com R',volt:'9,00 V',errA:'Atenção: ligar o amperímetro em paralelo pode provocar um curto-circuito, pois sua resistência interna é muito baixa.',okV:'Você mediu a tensão nos terminais do resistor: 9,00 V. Nesta missão, porém, queremos medir a corrente.'},
+          {id:'fonte',x:155,y:195,type:'parallel',label:'Em paralelo com a fonte',volt:'9,00 V',errA:'Não ligue o amperímetro diretamente em paralelo com a fonte: isso pode provocar um curto-circuito.',okV:'A tensão da fonte é 9,00 V. Agora tente medir a corrente com o amperímetro em série.'}
+        ]
+      },
+      tensao: {
+        objective: '<strong>Missão 2 — Tensão:</strong> conecte o voltímetro em paralelo com R₂ = 20 Ω. Os resistores R₁ = 10 Ω e R₂ = 20 Ω estão em série com uma fonte de 9 V.',
+        slots: [
+          {id:'serie',x:350,y:55,type:'series',label:'Em série no fio',amp:'0,30 A',errV:'Ligação incorreta! O voltímetro deve ficar em paralelo com o componente cuja tensão queremos medir.',okA:'O amperímetro em série mede 0,30 A. Nesta missão, use o voltímetro para medir a tensão em R₂.'},
+          {id:'r1',x:465,y:135,type:'parallel',label:'Em paralelo com R₁',volt:'3,00 V',okV:'Boa! Você mediu 3,00 V em R₁. Agora tente medir a tensão em R₂.',errA:'O amperímetro não deve ser ligado em paralelo: essa ligação pode provocar um curto-circuito.'},
+          {id:'r2',x:465,y:265,type:'parallel',label:'Em paralelo com R₂',volt:'6,00 V',okV:'Excelente! O voltímetro está em paralelo com R₂. Como i = 9/30 = 0,30 A, U₂ = R₂ · i = 20 · 0,30 = 6,00 V.',errA:'O amperímetro não deve ser ligado em paralelo: essa ligação pode provocar um curto-circuito.'}
+        ]
+      },
+      misto: {
+        objective: '<strong>Missão 3 — Desafio completo:</strong> coloque o amperímetro em série para medir 0,30 A e o voltímetro em paralelo com R₂ = 20 Ω para medir 6,00 V.',
+        slots: [
+          {id:'serie',x:350,y:55,type:'series',label:'Em série',amp:'0,30 A',okA:'Amperímetro corretamente ligado em série: 0,30 A.',errV:'O voltímetro em série dificulta a passagem da corrente. Ligue-o em paralelo.'},
+          {id:'r1',x:465,y:135,type:'parallel',label:'Paralelo com R₁',volt:'3,00 V',okV:'O voltímetro está em paralelo com R₁ e indica 3,00 V. Para concluir, meça R₂.',errA:'Curto-circuito: o amperímetro não deve ser ligado em paralelo.'},
+          {id:'r2',x:465,y:265,type:'parallel',label:'Paralelo com R₂',volt:'6,00 V',okV:'Voltímetro corretamente ligado em paralelo com R₂: 6,00 V.',errA:'Curto-circuito: o amperímetro não deve ser ligado em paralelo.'}
+        ]
+      }
+    };
+
+    function setFeedback(message, status='') {
+      feedback.textContent = message;
+      feedback.className = 'feedback-banner' + (status ? ' ' + status : '');
+    }
+
+    function selectInstrument(meter) {
+      selected = meter;
+      cardAmp.setAttribute('aria-pressed', String(meter === 'A'));
+      cardVolt.setAttribute('aria-pressed', String(meter === 'V'));
+      setFeedback('Instrumento selecionado: ' + (meter === 'A' ? 'amperímetro' : 'voltímetro') + '. Agora escolha um ponto no circuito.');
+    }
+
+    function updateReadings() {
+      let a = '— A', v = '— V';
+      const slots = missions[mode].slots;
+      Object.entries(placements).forEach(([id,meter]) => {
+        const slot = slots.find(item => item.id === id);
+        if (!slot) return;
+        if (meter === 'A' && slot.type === 'series') a = slot.amp;
+        if (meter === 'V' && slot.type === 'parallel') v = slot.volt;
+      });
+      displayAmp.textContent = a;
+      displayVolt.textContent = v;
+    }
+
+    function placeInstrument(id) {
+      const slot = missions[mode].slots.find(item => item.id === id);
+      if (!slot) return;
+      const validConnection = selected === 'A' ? slot.type === 'series' : slot.type === 'parallel';
+      if (!validConnection) {
+        setFeedback(selected === 'A' ? slot.errA : slot.errV, 'warn');
+        return;
+      }
+      Object.keys(placements).forEach(key => { if (placements[key] === selected) delete placements[key]; });
+      placements[id] = selected;
+      setFeedback(selected === 'A' ? slot.okA : slot.okV, 'ok');
+
+      updateReadings();
+      renderCircuit();
+      if (mode === 'misto' && placements.serie === 'A' && placements.r2 === 'V') {
+        setFeedback('Parabéns! Desafio concluído: amperímetro em série (0,30 A) e voltímetro em paralelo com R₂ (6,00 V).', 'ok');
+      }
+    }
+
+    function renderCircuit() {
+      const two = mode !== 'corrente';
+      let drawing = '<path class="wire" d="M110 55 H610 V335 H110 V55"/>' +
+        '<rect x="78" y="155" width="64" height="82" fill="#fff"/>' +
+        '<line x1="88" y1="178" x2="132" y2="178" stroke="#0f223d" stroke-width="5"/>' +
+        '<line x1="98" y1="194" x2="122" y2="194" stroke="#0f223d" stroke-width="3"/>' +
+        '<line x1="88" y1="210" x2="132" y2="210" stroke="#0f223d" stroke-width="5"/>' +
+        '<text x="65" y="170" font-size="15" font-weight="800" fill="#dc2626">+</text><text x="65" y="230" font-size="15" font-weight="800" fill="#1d5fd6">−</text><text x="22" y="200" font-size="13" font-weight="800" fill="#0f223d">9 V</text>';
+
+      if (!two) {
+        drawing += '<rect x="580" y="150" width="40" height="90" fill="#fff"/><rect x="586" y="158" width="28" height="74" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="3"/><text x="625" y="200" font-size="13" font-weight="800" fill="#0f223d">R = 18 Ω</text><path d="M600 145 H560 V245 H600 M110 145 H155 V245 H110" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/>';
+      } else {
+        drawing += '<rect x="580" y="85" width="40" height="82" fill="#fff"/><rect x="586" y="92" width="28" height="66" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="3"/><text x="625" y="130" font-size="12" font-weight="800" fill="#0f223d">R₁ = 10 Ω</text><rect x="580" y="220" width="40" height="82" fill="#fff"/><rect x="586" y="227" width="28" height="66" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="3"/><text x="625" y="265" font-size="12" font-weight="800" fill="#0f223d">R₂ = 20 Ω</text><path d="M600 80 H465 V175 H600 M600 215 H465 V310 H600" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/>';
+      }
+
+      const slotsMarkup = missions[mode].slots.map(slot => {
+        const meter = placements[slot.id];
+        if (meter) {
+          const color = meter === 'A' ? '#b91c1c' : '#1d4ed8';
+          const fill = meter === 'A' ? '#fee2e2' : '#dbeafe';
+          const reading = meter === 'A' ? slot.amp : slot.volt;
+          return '<g class="slot-target" data-slot="' + slot.id + '" tabindex="0" role="button" aria-label="' + (meter === 'A' ? 'Amperímetro' : 'Voltímetro') + ' conectado: ' + slot.label + '"><circle cx="' + slot.x + '" cy="' + slot.y + '" r="23" fill="' + fill + '" stroke="' + color + '" stroke-width="3"/><text x="' + slot.x + '" y="' + (slot.y+5) + '" text-anchor="middle" font-size="16" font-weight="800" fill="' + color + '">' + meter + '</text><text x="' + slot.x + '" y="' + (slot.y-31) + '" text-anchor="middle" font-size="12" font-weight="800" fill="' + color + '">' + (reading || '') + '</text></g>';
+        }
+        return '<g class="slot-target" data-slot="' + slot.id + '" tabindex="0" role="button" aria-label="Ponto de conexão: ' + slot.label + '"><rect class="slot-box" x="' + (slot.x-25) + '" y="' + (slot.y-20) + '" width="50" height="40" rx="9"/><text x="' + slot.x + '" y="' + (slot.y+5) + '" text-anchor="middle" font-size="14" font-weight="800" fill="#475569">?</text><text x="' + slot.x + '" y="' + (slot.y+34) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">' + slot.label + '</text></g>';
+      }).join('');
+
+      svg.innerHTML = drawing + slotsMarkup;
+      svg.querySelectorAll('.slot-target').forEach(el => {
+        const activate = () => placeInstrument(el.dataset.slot);
+        el.addEventListener('click', activate);
+        el.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); activate(); } });
+        el.addEventListener('dragover', event => event.preventDefault());
+        el.addEventListener('drop', event => { event.preventDefault(); const meter = event.dataTransfer.getData('text/plain'); if (meter) selectInstrument(meter); activate(); });
+      });
+    }
+
+    [cardAmp,cardVolt].forEach(card => {
+      card.addEventListener('click', () => selectInstrument(card.dataset.meter));
+      card.addEventListener('dragstart', event => { event.dataTransfer.setData('text/plain',card.dataset.meter); selectInstrument(card.dataset.meter); });
+      card.setAttribute('draggable','true');
+    });
+
+    document.getElementById('clearMetersBtn').addEventListener('click', () => {
+      placements = {};
+      updateReadings();
+      renderCircuit();
+      setFeedback('Conexões removidas. Tente novamente!');
+    });
+
+    tabs.forEach(tab => tab.addEventListener('click', () => {
+      mode = tab.dataset.mode;
+      placements = {};
+      tabs.forEach(item => item.setAttribute('aria-pressed',String(item === tab)));
+      objective.innerHTML = missions[mode].objective;
+      selectInstrument(mode === 'tensao' ? 'V' : 'A');
+      updateReadings();
+      renderCircuit();
+    }));
+
+    selectInstrument('A');
+    updateReadings();
+    renderCircuit();
+  </script>
+</body>
+</html>
