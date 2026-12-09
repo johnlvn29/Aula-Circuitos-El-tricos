@@ -17,8 +17,8 @@
     <nav id="mainNav">
       <a href="index.html">Início</a>
       <a href="index.html#ohm1">Tópico</a>
-      <a href="#dia-a-dia">Dia a dia</a>
-      <a href="#questionario">Questionário</a>
+      <a href="#curiosidade">Dia a dia</a>
+      <a href="#atividade">Questionário</a>
     </nav>
   </header>
 
@@ -37,35 +37,36 @@
     <div class="unit-layout">
       <aside class="unit-sidebar">
         <span class="sidebar-label">NESTE TÓPICO</span>
-        <a class="active" href="#conceito">1. Conceito e fórmula</a>
-        <a href="#resolvida">2. Questão resolvida</a>
-        <a href="#dia-a-dia">3. Utilização no dia a dia</a>
-        <a href="#questionario">4. Questionário</a>
+        <a class="active" href="#conceito">1. O que é?</a>
+        <a href="#depende">2. Como se relacionam?</a>
+        <a href="#formula">3. Fórmula</a>
+        <a href="#exemplo">4. Exemplo resolvido</a>
+        <a href="#curiosidade">5. Você sabia?</a>
+        <a href="#atividade">6. Atividade</a>
       </aside>
 
       <div class="unit-content">
+        
         <section class="lesson-section" id="conceito">
-          <div class="lesson-heading">
-            <span class="lesson-number">01</span>
-            <div>
-              <span class="eyebrow">FUNDAMENTOS</span>
-              <h2>1ª Lei de Ohm</h2>
-            </div>
-          </div>
-          <p>Em um condutor ôhmico a temperatura constante, a tensão aplicada é diretamente proporcional à corrente elétrica.</p>
-          <p>A resistência elétrica (R), medida em Ohms (Ω), indica o quanto o componente dificulta a passagem da corrente.</p>
-          <div class="formula-panel">
-            <span>FÓRMULA</span>
-            <strong>U = R · i</strong>
-            <small>U = tensão (V) • R = resistência (Ω) • i = corrente (A)</small>
-          </div>
+          <div class="lesson-heading"><span class="lesson-number">01</span><div><span class="eyebrow">O QUE É?</span><h2>1ª Lei de Ohm: o que é?</h2></div></div>
+          <p>A 1ª Lei de Ohm descreve a relação entre tensão elétrica, corrente e resistência em um condutor ôhmico mantido à temperatura constante.</p>
         </section>
 
-        <section class="lesson-section" id="resolvida">
+        <section class="lesson-section" id="depende">
+          <div class="lesson-heading"><span class="lesson-number">02</span><div><span class="eyebrow">ENTENDA</span><h2>Como tensão, corrente e resistência se relacionam?</h2></div></div>
+          <p>Quando a resistência permanece constante, a corrente aumenta na mesma proporção que a tensão aplicada. Já para uma mesma tensão, quanto maior a resistência, menor será a corrente elétrica. A resistência representa a oposição à passagem da corrente.</p>
+        </section>
+
+        <section class="lesson-section" id="formula">
+          <div class="lesson-heading"><span class="lesson-number">03</span><div><span class="eyebrow">FÓRMULA</span><h2>Como calcular?</h2></div></div>
+          <p>Para representar matematicamente essa relação, utilizamos a expressão:</p>
+          <div class="formula-panel"><span>FÓRMULA</span><strong>U = R · i</strong><small>U = tensão elétrica (V) • R = resistência (Ω) • i = corrente elétrica (A)</small></div>
+        </section>
+<section class="lesson-section" id="exemplo">
           <div class="lesson-heading">
-            <span class="lesson-number">02</span>
+            <span class="lesson-number">04</span>
             <div>
-              <span class="eyebrow">EXEMPLO PRÁTICO</span>
+              <span class="eyebrow">EXEMPLO RESOLVIDO</span>
               <h2>Questão Resolvida</h2>
             </div>
           </div>
@@ -79,12 +80,12 @@
           </div>
         </section>
 
-        <section class="lesson-section" id="dia-a-dia">
+        <section class="lesson-section" id="curiosidade">
           <div class="lesson-heading">
-            <span class="lesson-number">03</span>
+            <span class="lesson-number">05</span>
             <div>
-              <span class="eyebrow">APLICAÇÃO COTIDIANA</span>
-              <h2>Utilização no Dia a Dia</h2>
+              <span class="eyebrow">VOCÊ SABIA? • NO DIA A DIA</span>
+              <h2>Você sabia? Como isso aparece no dia a dia?</h2>
             </div>
           </div>
           <p>Em circuitos com LEDs e no semáforo do Tinkercad, os resistores limitam a corrente para que os LEDs funcionem sem queimar.</p>
@@ -98,12 +99,10 @@
               <figcaption>Testes de resistência e corrente</figcaption>
             </figure>
           </div>
-        </section>
-
-        <section class="quiz-panel" id="questionario">
-          <span class="eyebrow">ATIVIDADE DO TÓPICO</span>
-          <h2>Questionário</h2>
-          <p>Informe seu nome para que o professor saiba quem respondeu.</p>
+        </section><section class="quiz-panel" id="atividade">
+          <span class="eyebrow">06. HORA DE PRATICAR</span>
+          <h2>Vamos testar o que aprendemos?</h2>
+          <p>Responda às questões e confira seu resultado. Seu nome e sua turma serão registrados para que o professor possa consultar suas respostas.</p>
 
           <form id="topicQuizForm" data-topic="1ª Lei de Ohm">
             <div class="student-id-grid">
@@ -113,7 +112,7 @@
               </div>
               <div class="form-group">
                 <label for="quizStudentClass">Turma</label>
-                <select id="quizStudentClass" name="quizStudentClass">
+                <select id="quizStudentClass" name="quizStudentClass" required>
                   <option value="">Selecione...</option>
                   <option value="1º Ano">1º Ano</option>
                   <option value="2º Ano">2º Ano</option>
@@ -148,7 +147,6 @@
             <div id="quizSaveFeedback" class="form-feedback" role="status" aria-live="polite"></div>
           </form>
         </section>
-
         <a class="back-to-unit" href="index.html#ohm1">← Voltar para a página principal</a>
       </div>
     </div>

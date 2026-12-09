@@ -45,67 +45,31 @@ if (sidebarLinks.length && sections.length) {
   }, { passive: true });
 }
 
-const checkButton = document.getElementById('checkAnswers');
+// O questionário é corrigido e enviado pelo módulo Firebase.
+const topicQuizForm = document.getElementById('topicQuizForm');
 const resetButton = document.getElementById('resetQuiz');
-const quizResult = document.getElementById('quizResult');
-const quizQuestions = [...document.querySelectorAll('.quiz-question')];
 
-if (checkButton && quizQuestions.length) {
-  checkButton.addEventListener('click', () => {
-    let score = 0;
-    let unanswered = false;
-
-    quizQuestions.forEach((question) => {
-      const selected = question.querySelector('input:checked');
-      const feedback = question.querySelector('.feedback');
-      const correctAnswer = question.dataset.answer;
-
-      if (!selected) {
-        unanswered = true;
-        if (feedback) {
-          feedback.textContent = 'Escolha uma alternativa para esta questão.';
-          feedback.className = 'feedback incorrect';
-        }
-        return;
-      }
-
-      if (selected.value === correctAnswer) {
-        score++;
-        if (feedback) {
-          feedback.textContent = `Correto! ${question.dataset.explanation}`;
-          feedback.className = 'feedback correct';
-        }
-      } else {
-        if (feedback) {
-          feedback.textContent = `Incorreto. ${question.dataset.explanation}`;
-          feedback.className = 'feedback incorrect';
-        }
-      }
-    });
-
-    if (unanswered) {
-      if (quizResult) quizResult.textContent = 'Responda a todas as questões antes de conferir o resultado.';
-      return;
-    }
-
-    if (quizResult) {
-      quizResult.textContent = `Você acertou ${score} de ${quizQuestions.length} questões!`;
-    }
-    checkButton.hidden = true;
-    if (resetButton) resetButton.hidden = false;
+if (topicQuizForm) {
+  topicQuizForm.addEventListener('submit', (event) => {
+    event.preventDefault();
   });
 
   resetButton?.addEventListener('click', () => {
-    quizQuestions.forEach((question) => {
-      question.querySelectorAll('input').forEach((input) => { input.checked = false; });
-      const feedback = question.querySelector('.feedback');
-      if (feedback) {
-        feedback.textContent = '';
-        feedback.className = 'feedback';
-      }
+    topicQuizForm.reset();
+    topicQuizForm.querySelectorAll('.feedback').forEach((feedback) => {
+      feedback.textContent = '';
+      feedback.className = 'feedback';
     });
-    if (quizResult) quizResult.textContent = '';
-    checkButton.hidden = false;
+    const result = document.getElementById('quizResult');
+    const saveFeedback = document.getElementById('quizSaveFeedback');
+    if (result) result.textContent = '';
+    if (saveFeedback) saveFeedback.textContent = '';
+    const submitButton = topicQuizForm.querySelector('button[type="submit"]');
+    if (submitButton) {
+      submitButton.hidden = false;
+      submitButton.disabled = false;
+      submitButton.textContent = 'Conferir e enviar';
+    }
     resetButton.hidden = true;
   });
 }
