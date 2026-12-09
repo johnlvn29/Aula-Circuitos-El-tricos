@@ -35,11 +35,11 @@ if (quizForm) {
       };
     });
     const scoreText = document.getElementById("quizResult")?.textContent || "";
-    const scoreMatch = scoreText.match(/(\\d+) de (\\d+)/);
+    const scoreMatch = scoreText.match(/(\d+) de (\d+)/);
     const payload = {
       nome: document.getElementById("quizStudentName").value.trim(),
       turma: document.getElementById("quizStudentClass").value,
-      aula: document.querySelector("main .hero h1")?.innerText?.replace(/\\s+/g, " ").trim() || document.title,
+      aula: document.querySelector("main .hero h1")?.innerText?.replace(/\s+/g, " ").trim() || document.title,
       tipoAtividade: "Questionário da aula",
       acertos: scoreMatch ? Number(scoreMatch[1]) : null,
       totalQuestoes: scoreMatch ? Number(scoreMatch[2]) : questions.length,
