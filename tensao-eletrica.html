@@ -47,7 +47,7 @@
     <div class="unit-layout">
       <aside class="unit-sidebar">
         <span class="sidebar-label">NESTA AULA</span>
-        <a class="active" href="#explicacao">1. Explicação completa</a>
+        <a class="active" href="#explicacao">1. Conceitos fundamentais</a>
         <a href="#cotidiano">2. No cotidiano</a>
         <a href="#resolvida">3. Questão resolvida</a>
         <a href="#questionario">4. Questionário rápido</a>
@@ -59,7 +59,7 @@
             <span class="lesson-number">01</span>
             <div>
               <span class="eyebrow">CONCEITO E FÓRMULA</span>
-              <h2>Explicação Completa: Tensão Elétrica</h2>
+              <h2>Conceitos fundamentais: Tensão Elétrica</h2>
             </div>
           </div>
           
@@ -78,7 +78,7 @@
             <span class="lesson-number">02</span>
             <div>
               <span class="eyebrow">APLICAÇÃO REAL</span>
-              <h2>Exemplo no Cotidiano</h2>
+              <h2>Utilização no dia a dia</h2>
             </div>
           </div>
           <p>Pilhas comuns fornecem cerca de 1,5 V, baterias de celular operam em torno de 3,7 V a 5 V, e as tomadas residenciais fornecem tensões como 127 V ou 220 V.</p>
@@ -118,7 +118,24 @@
         <section class="quiz-panel" id="questionario">
           <span class="eyebrow">AUTOAVALIAÇÃO</span>
           <h2>Questionário Rápido</h2>
-          <p>Responda às questões abaixo para fixar o conteúdo desta aula.</p>
+          <p>Identifique-se antes de responder. Seu resultado será enviado ao professor e ficará associado ao seu nome e à sua turma.</p>
+          <form id="quizSubmissionForm" class="student-form">
+            <div class="student-id-grid">
+              <div class="form-group">
+                <label for="quizStudentName">Nome completo *</label>
+                <input type="text" id="quizStudentName" name="nome" placeholder="Digite seu nome completo" required minlength="3">
+              </div>
+              <div class="form-group">
+                <label for="quizStudentClass">Turma *</label>
+                <select id="quizStudentClass" name="turma" required>
+                  <option value="">Selecione sua turma...</option>
+                  <option value="3º Ano A">3º Ano A</option>
+                  <option value="3º Ano B">3º Ano B</option>
+                  <option value="3º Ano C">3º Ano C</option>
+                  <option value="Outra turma">Outra turma</option>
+                </select>
+              </div>
+            </div>
 
           <div id="quizQuestions">
             <fieldset class="quiz-question" data-answer="0" data-explanation="O voltímetro mede a diferença de potencial entre dois pontos, por isso é ligado em paralelo.">
@@ -142,7 +159,10 @@
             <button type="button" id="checkAnswers" class="button button-primary">Conferir respostas</button>
             <button type="button" id="resetQuiz" class="button button-light" hidden>Refazer questionário</button>
           </div>
+          <button type="submit" id="sendQuizResult" class="button button-primary" hidden>Enviar resultado ao professor ✓</button>
+          <p id="quizSaveFeedback" class="form-feedback" role="status" aria-live="polite"></p>
           <p id="quizResult" class="quiz-result" aria-live="polite"></p>
+          </form>
         </section>
 
         <a class="back-to-unit" href="index.html#tensao">← Voltar para a trilha principal de Circuitos Elétricos</a>
@@ -163,5 +183,6 @@
   </footer>
 
   <script src="js/app.js"></script>
+  <script type="module" src="js/firebase-respostas.js"></script>
 </body>
 </html>
