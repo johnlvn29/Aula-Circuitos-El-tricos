@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel do Professor | Circuitos Elétricos</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/laboratorio.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-icon">⚡</span>
+      <span>
+        <strong>Circuitos Elétricos</strong>
+        <small>Área do Professor</small>
+      </span>
+    </a>
+    <nav id="mainNav">
+      <a href="index.html">Voltar ao Site</a>
+      <a href="laboratorio.html">Laboratório</a>
+    </nav>
+  </header>
+
+  <main class="lab-container">
+    <section class="activity-form-panel">
+      <span class="eyebrow">ACOMPANHAMENTO DE TURMAS</span>
+      <h2>Respostas Enviadas pelos Estudantes</h2>
+      <p>Faça login com sua conta Google/e-mail autorizada no Firebase Authentication para carregar as respostas salvas no Firestore ou exportá-las em CSV.</p>
+
+      <div id="authBox" class="auth-box">
+        <form id="teacherLoginForm" class="student-id-grid">
+          <div class="form-group">
+            <label for="teacherEmail">E-mail do professor</label>
+            <input type="email" id="teacherEmail" placeholder="professor@escola.com" required>
+          </div>
+          <div class="form-group">
+            <label for="teacherPassword">Senha</label>
+            <input type="password" id="teacherPassword" placeholder="Sua senha cadastrada no Firebase" required>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="button button-primary">Entrar e carregar respostas</button>
+          </div>
+        </form>
+        <div id="authStatus" class="form-feedback"></div>
+      </div>
+
+      <div id="dashboardArea" hidden>
+        <div class="dashboard-toolbar">
+          <select id="filterClass">
+            <option value="TODAS">Todas as turmas</option>
+            <option value="3º Ano A">3º Ano A</option>
+            <option value="3º Ano B">3º Ano B</option>
+            <option value="3º Ano C">3º Ano C</option>
+            <option value="Outra turma">Outra turma</option>
+          </select>
+          <button type="button" id="refreshBtn" class="button button-light">↻ Atualizar lista</button>
+          <button type="button" id="exportCsvBtn" class="button button-primary">⬇ Baixar CSV (Excel)</button>
+          <button type="button" id="logoutBtn" class="button button-light">Sair</button>
+        </div>
+
+        <p id="responsesCount" class="phet-help"></p>
+        <div id="responsesList" class="responses-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/firebase-respostas.js"></script>
+</body>
+</html>
