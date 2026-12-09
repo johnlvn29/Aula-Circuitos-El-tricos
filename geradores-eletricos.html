@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aula completa sobre Geradores Elétricos: fem, resistência interna, exemplo no cotidiano, questão resolvida e questionário.">
+  <title>Geradores Elétricos | Circuitos Elétricos</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/laboratorio.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html#inicio">
+      <span class="brand-icon">⚡</span>
+      <span>
+        <strong>Circuitos Elétricos</strong>
+        <small>AULA 06 • GERADORES</small>
+      </span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a href="index.html#inicio">Início</a>
+      <a href="index.html#trilha">6 Temas</a>
+      <a href="index.html#laboratorio">Laboratório</a>
+      <a href="#questionario">Questionário</a>
+      <a class="nav-cta" href="index.html#atividade">Roteiro Avaliativo →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero lesson-hero">
+      <div class="hero-copy">
+        <a class="back-link" href="index.html#geradores">← Voltar para Geradores Elétricos na trilha</a>
+        <span class="eyebrow">ELETRODINÂMICA • AULA 06 • GERADORES</span>
+        <h1>Geradores <span>Elétricos</span></h1>
+        <p>Entenda como funcionam os geradores reais, o que é força eletromotriz (ε) e como a resistência interna (r) afeta a tensão disponível.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="atom">⚡</div>
+        <span class="float-card card-a">U = ε - r · i</span>
+        <span class="float-card card-b">fem: Volt (V)</span>
+      </div>
+    </section>
+
+    <div class="unit-layout">
+      <aside class="unit-sidebar">
+        <span class="sidebar-label">NESTA AULA</span>
+        <a class="active" href="#explicacao">1. Explicação completa</a>
+        <a href="#cotidiano">2. No cotidiano</a>
+        <a href="#resolvida">3. Questão resolvida</a>
+        <a href="#questionario">4. Questionário rápido</a>
+      </aside>
+
+      <div class="unit-content">
+        <section class="lesson-section" id="explicacao">
+          <div class="lesson-heading">
+            <span class="lesson-number">01</span>
+            <div>
+              <span class="eyebrow">CONCEITO E FÓRMULA</span>
+              <h2>Explicação Completa: Geradores Elétricos</h2>
+            </div>
+          </div>
+          
+          <p>Um gerador elétrico converte energia não elétrica (química, mecânica, luminosa etc.) em energia elétrica. A <strong>força eletromotriz (ε)</strong> representa a capacidade máxima de separação/impulso de cargas por unidade de carga.</p>
+          <p>Como todo gerador real possui uma <strong>resistência interna (r)</strong>, quando circula corrente <strong>i</strong>, parte da tensão é “perdida” internamente (r · i), fazendo com que a tensão útil nos terminais seja <strong>U = ε - r · i</strong>.</p>
+        
+          <div class="formula-panel">
+            <span>EXPRESSÃO FUNDAMENTAL</span>
+            <strong>U = ε - r · i</strong>
+            <small>U = tensão nos terminais (V) • ε = força eletromotriz (V) • r = resistência interna (Ω) • i = corrente (A)</small>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="cotidiano">
+          <div class="lesson-heading">
+            <span class="lesson-number">02</span>
+            <div>
+              <span class="eyebrow">APLICAÇÃO REAL</span>
+              <h2>Exemplo no Cotidiano</h2>
+            </div>
+          </div>
+          <p>Em baterias automotivas, pilhas ou power banks, quando você liga uma carga que exige mais corrente, a tensão nos terminais cai um pouco devido à resistência interna do gerador.</p>
+          <div class="lesson-image-grid">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=900&q=80" alt="Sistema de recarga e energia elétrica">
+              <figcaption>Sistemas de alimentação e recarga</figcaption>
+            </figure>
+            <figure>
+              <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80" alt="Painéis solares gerando energia elétrica">
+              <figcaption>Geração de energia em painéis solares</figcaption>
+            </figure>
+          </div>
+          <div class="example-note">
+            <strong>Conexão com o Laboratório:</strong> No Kit de Construção de Circuito do PhET, clique na bateria e ajuste a propriedade Resistência Interna para ver a queda de tensão quando o circuito fecha.
+          </div>
+        </section>
+
+        <section class="lesson-section" id="resolvida">
+          <div class="lesson-heading">
+            <span class="lesson-number">03</span>
+            <div>
+              <span class="eyebrow">PASSO A PASSO</span>
+              <h2>Questão Resolvida</h2>
+            </div>
+          </div>
+          <p>Um gerador possui força eletromotriz ε = 12 V e resistência interna r = 2 Ω. Quando percorrido por uma corrente i = 1,5 A, qual é a tensão U entre seus terminais?</p>
+          <div class="solution-card">
+            <strong>Dados do enunciado:</strong>
+            <p>ε = 12 V  |  r = 2 Ω  |  i = 1,5 A</p>
+            <strong>Resolução:</strong>
+            <div class="solution-math">U = ε - r · i<br>U = 12 - 2 · 1,5<br>U = 12 - 3<br><b>U = 9 V</b></div>
+            <p class="solution-result">A tensão nos terminais do gerador é de <strong>9 V</strong>.</p>
+          </div>
+        </section>
+
+        <section class="quiz-panel" id="questionario">
+          <span class="eyebrow">AUTOAVALIAÇÃO</span>
+          <h2>Questionário Rápido</h2>
+          <p>Responda às questões abaixo para fixar o conteúdo desta aula.</p>
+
+          <div id="quizQuestions">
+            <fieldset class="quiz-question" data-answer="0" data-explanation="O produto r · i corresponde à tensão dissipada na resistência interna do gerador.">
+              <legend>1. Na equação do gerador real (U = ε - r · i), o que representa o termo r · i?</legend>
+              <label><input type="radio" name="q1" value="0"> A queda de tensão devido à resistência interna do gerador.</label>
+              <label><input type="radio" name="q1" value="1"> A potência total gerada em Watts.</label>
+              <label><input type="radio" name="q1" value="2"> A carga elétrica armazenada em Coulombs.</label>
+              <p class="feedback" aria-live="polite"></p>
+            </fieldset>
+
+            <fieldset class="quiz-question" data-answer="1" data-explanation="Com i = 0, não há queda interna (r · 0 = 0), logo U = ε.">
+              <legend>2. Quando o circuito está aberto (corrente i = 0), qual é a tensão U nos terminais do gerador?</legend>
+              <label><input type="radio" name="q2" value="0"> U = 0 V.</label>
+              <label><input type="radio" name="q2" value="1"> U = ε.</label>
+              <label><input type="radio" name="q2" value="2"> U = -r.</label>
+              <p class="feedback" aria-live="polite"></p>
+            </fieldset>
+          </div>
+
+          <div class="quiz-actions">
+            <button type="button" id="checkAnswers" class="button button-primary">Conferir respostas</button>
+            <button type="button" id="resetQuiz" class="button button-light" hidden>Refazer questionário</button>
+          </div>
+          <p id="quizResult" class="quiz-result" aria-live="polite"></p>
+        </section>
+
+        <a class="back-to-unit" href="index.html#geradores">← Voltar para a trilha principal de Circuitos Elétricos</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="index.html#inicio">
+      <span class="brand-icon">⚡</span>
+      <span>
+        <strong>Circuitos Elétricos</strong>
+        <small>Geradores Elétricos</small>
+      </span>
+    </a>
+    <span>© <span id="year"></span> • Portal de Circuitos Elétricos</span>
+    <a href="#explicacao">Voltar ao topo ↑</a>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
