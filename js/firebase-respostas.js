@@ -148,6 +148,8 @@ const dashboardArea = document.getElementById("dashboardArea");
 const responsesList = document.getElementById("responsesList");
 const responsesCount = document.getElementById("responsesCount");
 const filterClass = document.getElementById("filterClass");
+const filterStudent = document.getElementById("filterStudent");
+const filterTopic = document.getElementById("filterTopic");
 const refreshBtn = document.getElementById("refreshBtn");
 const exportCsvBtn = document.getElementById("exportCsvBtn");
 const logoutBtn = document.getElementById("logoutBtn");
@@ -156,7 +158,13 @@ let cachedResponses = [];
 function renderResponses() {
   if (!responsesList) return;
   const selectedClass = filterClass?.value || "TODAS";
-  const filtered = selectedClass === "TODAS" ? cachedResponses : cachedResponses.filter(item => item.turma === selectedClass);
+  const selectedStudent = (filterStudent?.value || "").trim().toLocaleLowerCase("pt-BR");
+  const selectedTopic = filterTopic?.value || "TODOS";
+  const filtered = cachedResponses.filter(item =>
+    (selectedClass === "TODAS" || item.turma === selectedClass) &&
+    (!selectedStudent || String(item.nome || "").toLocaleLowerCase("pt-BR").includes(selectedStudent)) &&
+    (selectedTopic === "TODOS" || (item.aula || "Atividade") === selectedTopic)
+  );
   responsesCount.textContent = `Exibindo ${filtered.length} registro(s) encontrado(s).`;
   if (!filtered.length) {
     responsesList.innerHTML = "<p>Nenhuma resposta encontrada para este filtro.</p>";
@@ -190,21 +198,43 @@ async function loadResponses() {
       const dateObj = data.enviadoEm?.toDate ? data.enviadoEm.toDate() : null;
       return {...data, id: doc.id, dataFormatada: dateObj ? dateObj.toLocaleString("pt-BR") : "Data indisponível"};
     });
+    populateFilters();
     renderResponses();
   } catch (error) {
     console.error("Erro ao carregar respostas:", error);
     responsesList.innerHTML = "<p>Erro ao carregar respostas. Confira a conta Google e as regras do Firestore.</p>";
   }
 }
+function populateFilters() {
+  if (filterClass) {
+    const current = filterClass.value || "TODAS";
+    const classes = [...new Set(cachedResponses.map(item => item.turma).filter(Boolean))].sort((a,b) => a.localeCompare(b, "pt-BR"));
+    filterClass.innerHTML = '<option value="TODAS">Todas as turmas</option>' + classes.map(value => `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join("");
+    filterClass.value = classes.includes(current) ? current : "TODAS";
+  }
+  if (filterTopic) {
+    const current = filterTopic.value || "TODOS";
+    const topics = [...new Set(cachedResponses.map(item => item.aula || "Atividade"))].sort((a,b) => a.localeCompare(b, "pt-BR"));
+    filterTopic.innerHTML = '<option value="TODOS">Todos os conteúdos</option>' + topics.map(value => `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join("");
+    filterTopic.value = topics.includes(current) ? current : "TODOS";
+  }
+}
+
 if (googleLoginBtn) {
-  onAuthStateChanged(auth, user => {
-    if (user) {
+  onAuthStateChanged(auth, async user => {
+    if (user && user.email?.toLowerCase() === "johnlvn29@gmail.com") {
       authBox.hidden = true;
       dashboardArea.hidden = false;
-      loadResponses();
+      if (authStatus) authStatus.textContent = "";
+      await loadResponses();
     } else {
-      authBox.hidden = false;
       dashboardArea.hidden = true;
+      authBox.hidden = false;
+      if (user) {
+        authStatus.className = "form-feedback error";
+        authStatus.textContent = "Esta conta não tem autorização para acessar o painel. Entre com johnlvn29@gmail.com.";
+        await signOut(auth);
+      }
     }
   });
   googleLoginBtn.addEventListener("click", async () => {
@@ -218,12 +248,22 @@ if (googleLoginBtn) {
     }
   });
   filterClass?.addEventListener("change", renderResponses);
+  filterStudent?.addEventListener("input", renderResponses);
+  filterTopic?.addEventListener("change", renderResponses);
   refreshBtn?.addEventListener("click", loadResponses);
   logoutBtn?.addEventListener("click", () => signOut(auth));
   exportCsvBtn?.addEventListener("click", () => {
-    if (!cachedResponses.length) return;
+    const selectedClass = filterClass?.value || "TODAS";
+    const selectedStudent = (filterStudent?.value || "").trim().toLocaleLowerCase("pt-BR");
+    const selectedTopic = filterTopic?.value || "TODOS";
+    const exportResponses = cachedResponses.filter(item =>
+      (selectedClass === "TODAS" || item.turma === selectedClass) &&
+      (!selectedStudent || String(item.nome || "").toLocaleLowerCase("pt-BR").includes(selectedStudent)) &&
+      (selectedTopic === "TODOS" || (item.aula || "Atividade") === selectedTopic)
+    );
+    if (!exportResponses.length) return;
     const headers = ["Data","Nome","Turma","Aula","Tipo","Acertos","Total","Respostas"];
-    const rows = cachedResponses.map(item => [
+    const rows = exportResponses.map(item => [
       item.dataFormatada, item.nome, item.turma, item.aula, item.tipoAtividade,
       item.acertos ?? "", item.totalQuestoes ?? "",
       Array.isArray(item.respostas) ? item.respostas.map(a => `${a.questao}) ${a.resposta}`).join(" | ") :
