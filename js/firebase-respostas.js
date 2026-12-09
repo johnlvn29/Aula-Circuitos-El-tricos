@@ -4,7 +4,7 @@ import { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimest
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBjGR1A2hIoKFLafx047EbC5jY0pEHHAI",
+  apiKey: "AIzaSyBjGR1A2hIoKFLafgx047EbC5jY0pEHHAI",
   authDomain: "circuitos-eletricos-939de.firebaseapp.com",
   projectId: "circuitos-eletricos-939de",
   storageBucket: "circuitos-eletricos-939de.firebasestorage.app",
